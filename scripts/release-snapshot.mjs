@@ -7,8 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const PUBLIC_NAME = 'relaywright';
-export const PUBLIC_EMAIL = '220244294+relaywright@users.noreply.github.com';
+export const PUBLIC_NAME = 'Sam Albanese';
+export const PUBLIC_EMAIL = '220244294+samalbanese@users.noreply.github.com';
 // Git prefers these over any user.name or user.email setting.
 const IDENTITY_ENV = ['GIT_AUTHOR_NAME', 'GIT_AUTHOR_EMAIL', 'GIT_COMMITTER_NAME', 'GIT_COMMITTER_EMAIL'];
 const PRIVATE_PATHS = ['_local-archive', 'docs/superpowers', 'artifacts', '.claude', 'VISION.md'];

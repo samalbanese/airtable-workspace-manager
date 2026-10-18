@@ -151,7 +151,7 @@ describe('release-snapshot identity', () => {
     git(['replace', 'HEAD', decoy]);
 
     expect(commitIdentities(git(['cat-file', 'commit', 'HEAD'])).author).toEqual(PUBLIC);
-    expect(() => verifySnapshotIdentity(dir)).toThrow(/author is not relaywright/);
+    expect(() => verifySnapshotIdentity(dir)).toThrow(/author is not Sam Albanese/);
   });
 
   it('refuses to start when an identity variable names someone else', () => {
