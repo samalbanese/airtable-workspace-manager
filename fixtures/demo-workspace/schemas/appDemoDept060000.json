@@ -1,0 +1,96 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept060100",
+      "name": "Inspections",
+      "primaryFieldId": "fldDemoDept060101",
+      "fields": [
+        { "id": "fldDemoDept060101", "name": "Lot Code", "type": "singleLineText" },
+        { "id": "fldDemoDept060102", "name": "Inspector", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept060103",
+          "name": "Inspected",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept060104", "name": "Sample Size", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept060105", "name": "Passed", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept060188", "name": "Purchase Orders from Suppliers & Purchasing", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept069900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept060200",
+      "name": "Defects",
+      "primaryFieldId": "fldDemoDept060201",
+      "fields": [
+        { "id": "fldDemoDept060201", "name": "Defect Code", "type": "singleLineText" },
+        { "id": "fldDemoDept060202", "name": "Severity", "type": "singleLineText" },
+        { "id": "fldDemoDept060203", "name": "Count", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept060204", "name": "Description", "type": "singleLineText" },
+        { "id": "fldDemoDept060288", "name": "Inspections", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept060100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept060300",
+      "name": "Corrective Actions",
+      "primaryFieldId": "fldDemoDept060301",
+      "fields": [
+        { "id": "fldDemoDept060301", "name": "Action", "type": "singleLineText" },
+        { "id": "fldDemoDept060302", "name": "Owner", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept060303",
+          "name": "Due Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept060304", "name": "Verified", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept060388", "name": "Defects", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept060200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept069900",
+      "name": "Purchase Orders from Suppliers & Purchasing",
+      "primaryFieldId": "fldDemoDept069901",
+      "fields": [
+        { "id": "fldDemoDept069901", "name": "PO Number", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept069902",
+          "name": "Order Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        {
+          "id": "fldDemoDept069903",
+          "name": "Expected Arrival",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept069904", "name": "Received", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoSupplier01",
+        "sourceTableId": "tblDemoPurO000001"
+      }
+    }
+  ]
+}

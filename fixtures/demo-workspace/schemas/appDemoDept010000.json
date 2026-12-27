@@ -1,0 +1,107 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept010100",
+      "name": "Parcels",
+      "primaryFieldId": "fldDemoDept010101",
+      "fields": [
+        { "id": "fldDemoDept010101", "name": "Tracking Code", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept010102",
+          "name": "Ship Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept010103", "name": "Weight", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept010104", "name": "Postage", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept010105", "name": "Delivered", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept010188", "name": "Shipments from Orders & Fulfillment", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept019900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept010200",
+      "name": "Scans",
+      "primaryFieldId": "fldDemoDept010201",
+      "fields": [
+        { "id": "fldDemoDept010201", "name": "Event", "type": "singleLineText" },
+        { "id": "fldDemoDept010202", "name": "Hub", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept010203",
+          "name": "Scan Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept010204", "name": "Exception", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept010288", "name": "Parcels", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept010100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept010300",
+      "name": "Carrier Claims",
+      "primaryFieldId": "fldDemoDept010301",
+      "fields": [
+        { "id": "fldDemoDept010301", "name": "Claim Number", "type": "singleLineText" },
+        { "id": "fldDemoDept010302", "name": "Amount", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        {
+          "id": "fldDemoDept010303",
+          "name": "Filed",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept010304", "name": "Resolved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept010388", "name": "Parcels", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept010100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept019900",
+      "name": "Shipments from Orders & Fulfillment",
+      "primaryFieldId": "fldDemoDept019901",
+      "fields": [
+        { "id": "fldDemoDept019901", "name": "Tracking Number", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept019902",
+          "name": "Ship Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        {
+          "id": "fldDemoDept019903",
+          "name": "Delivered On",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept019904", "name": "Shipping Cost", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept019905", "name": "Package Weight (lb)", "type": "number", "options": { "precision": 1 } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoOrders0001",
+        "sourceTableId": "tblDemoShip000001"
+      }
+    }
+  ]
+}

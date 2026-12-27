@@ -1,0 +1,73 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept250100",
+      "name": "Surveys",
+      "primaryFieldId": "fldDemoDept250101",
+      "fields": [
+        { "id": "fldDemoDept250101", "name": "Survey ID", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept250102",
+          "name": "Sent",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept250103", "name": "Channel", "type": "singleLineText" },
+        { "id": "fldDemoDept250104", "name": "Completed", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept250188", "name": "Tickets from Customer Support", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept259900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept250200",
+      "name": "Ratings",
+      "primaryFieldId": "fldDemoDept250201",
+      "fields": [
+        { "id": "fldDemoDept250201", "name": "Response", "type": "singleLineText" },
+        { "id": "fldDemoDept250202", "name": "Score", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept250203", "name": "Comment", "type": "singleLineText" },
+        { "id": "fldDemoDept250204", "name": "Escalated", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept250288", "name": "Surveys", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept250100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept250300",
+      "name": "Follow Ups",
+      "primaryFieldId": "fldDemoDept250301",
+      "fields": [
+        { "id": "fldDemoDept250301", "name": "Reason", "type": "singleLineText" },
+        { "id": "fldDemoDept250302", "name": "Agent", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept250303",
+          "name": "Due Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept250304", "name": "Resolved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept250388", "name": "Surveys", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept250100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept259900",
+      "name": "Tickets from Customer Support",
+      "primaryFieldId": "fldDemoDept259901",
+      "fields": [
+        { "id": "fldDemoDept259901", "name": "Ticket Subject", "type": "singleLineText" },
+        { "id": "fldDemoDept259902", "name": "Conversation", "type": "multilineText" }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoSupport001",
+        "sourceTableId": "tblDemoTick000001"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "changes": [
+    {
+      "daysAgo": 26,
+      "summary": "Added Mandatory to Courses",
+      "edits": [
+        {
+          "op": "addField",
+          "fieldId": "fldDemoDept240104"
+        }
+      ]
+    }
+  ]
+}

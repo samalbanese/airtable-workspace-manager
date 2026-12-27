@@ -4,7 +4,7 @@
  * Outputs: artifacts/demo-capture/workspace-manager-demo.mp4, manifest.json,
  *          and docs/demo.webp (an endlessly looping README animation, <= 6 MB).
  * Requirements: Node 22+, installed project dependencies, a desktop session,
- *               ffmpeg on PATH with libx264/libwebp, and ffprobe on PATH.
+ *               ffmpeg on PATH with libx264/libwebp_anim, and ffprobe on PATH.
  * An isolated temporary profile protects existing settings and tokens. If CDP
  * produces fewer than 50 frames, replay the story in another fresh profile
  * while polling screenshots. Only a Vite process started here is terminated.
@@ -22,9 +22,10 @@ const require = createRequire(import.meta.url);
 const { _electron } = require('playwright-core');
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = path.join(REPO_ROOT, 'artifacts', 'demo-capture');
+const sampleBaseCount = require('../fixtures/demo-workspace/bases.json').length;
 const SERVER_URL = 'http://localhost:5174';
-const VIEWPORT = { width: 1280, height: 800 };
-const DPR = 1.25;
+const VIEWPORT = { width: 1600, height: 1000 };
+const DPR = 1;
 const MAX_WEBP_BYTES = 6_000_000;
 const cancellation = new AbortController();
 
@@ -160,7 +161,7 @@ async function openApp(resources) {
   log('Launching Electron with a fresh temporary profile.');
   const app = await _electron.launch({
     executablePath: require('electron'),
-    args: [REPO_ROOT, `--user-data-dir=${profile}`, '--force-device-scale-factor=1.25'],
+    args: [REPO_ROOT, `--user-data-dir=${profile}`, '--force-device-scale-factor=1'],
     cwd: REPO_ROOT,
     env,
     timeout: 30_000,
@@ -176,6 +177,7 @@ async function openApp(resources) {
   const page = app.windows().find(isAppPage);
   page.setDefaultTimeout(15_000);
   await page.waitForLoadState('domcontentloaded');
+  await page.getByRole('button', { name: 'Try with sample data', exact: true }).waitFor();
   const setContentSize = (size) =>
     app.evaluate(({ BrowserWindow }, { width, height }) => {
       const window = BrowserWindow.getAllWindows()[0];
@@ -208,7 +210,7 @@ async function openApp(resources) {
         const size = await dimensions();
         return size.width === VIEWPORT.width && size.height === VIEWPORT.height && size.dpr === DPR;
       },
-      '1280 x 800 content size at DPR 1.25',
+      '1600 x 1000 content size at DPR 1',
       5000,
     );
   } catch (error) {
@@ -216,7 +218,6 @@ async function openApp(resources) {
       `${error.message} Actual: ${JSON.stringify(await dimensions())}. Check desktop scaling and available screen space.`,
     );
   }
-  await page.getByRole('button', { name: 'Try with sample data', exact: true }).waitFor();
   return page;
 }
 
@@ -350,7 +351,7 @@ async function stableMap(page) {
   let stableSince;
   return until(async () => {
     const current = await graphState(page);
-    if (!current || current.nodes.length !== 15) return false;
+    if (!current || current.nodes.length !== sampleBaseCount) return false;
     const stable =
       !current.animated &&
       previous?.nodes.length === current.nodes.length &&
@@ -360,7 +361,7 @@ async function stableMap(page) {
     stableSince = stable ? stableSince || Date.now() : null;
     previous = current;
     return stableSince && Date.now() - stableSince >= 400 ? current : false;
-  }, 'all 15 sample bases to finish laying out');
+  }, 'all sample bases to finish laying out');
 }
 
 async function startCapture(app, page, directory, mode) {
@@ -450,16 +451,14 @@ async function storyboard(page, cursor) {
     if (drift) await cursor.moveTo(drift, 800);
     await sleep(Math.max(beginning + targetSeconds * 1000, started + minimumHold) - Date.now());
   };
-  mark('setup');
-  await sleep(900);
-  await cursor.clickAt(page.getByRole('button', { name: 'Try with sample data', exact: true }));
-  await page.getByText("You're viewing sample data from a fictional company.", { exact: true }).waitFor();
-  await finishScene(2.5, 0);
-
   mark('map');
   await stableMap(page);
-  await finishScene(6, 2000, { x: 720, y: 680 });
+  await finishScene(2.5, 2000, { x: 720, y: 680 });
 
+  mark('trace');
+  const trace = page.getByRole('button', { name: 'Trace Mode', exact: true });
+  await cursor.clickAt(trace);
+  await stableMap(page);
   mark('detail');
   const graph = await stableMap(page);
   const product = graph.nodes.find((node) => node.label === 'Product Catalog');
@@ -471,18 +470,19 @@ async function storyboard(page, cursor) {
   await panel.getByRole('heading', { name: /^Tables \(/ }).waitFor();
   await stableMap(page);
   await cursor.reveal(panel.getByText('Products', { exact: true }));
-  await finishScene(10.5, 2500);
+  await finishScene(8, 2600);
 
   mark('impact');
   // ImpactPanel is expanded by default, below the tables and connections.
   // Reveal its existing contents instead of toggling them closed on camera.
   await cursor.reveal(panel.getByText(/^Depended on by \(\d+\)$/));
   await panel.getByRole('button', { name: 'Impact Analysis', exact: true }).waitFor();
-  await finishScene(14.5, 2500);
+  await finishScene(12, 2600);
 
   mark('changelog');
   await cursor.clickAt(panel.getByRole('button', { name: 'Close panel', exact: true }));
   await panel.waitFor({ state: 'hidden' });
+  await cursor.clickAt(trace);
   await cursor.clickAt(page.getByRole('button', { name: 'Change Log', exact: true }));
   await page.getByRole('heading', { name: 'Change Log', exact: true }).waitFor();
   const snapshot = page.getByRole('button', { name: /^Product Catalog Schema snapshot at/ }).first();
@@ -493,7 +493,7 @@ async function storyboard(page, cursor) {
   await page.getByText(/^~1 field changed:/).waitFor();
   await page.getByText('~ Products', { exact: true }).waitFor();
   await cursor.reveal(added);
-  await finishScene(19, 2500);
+  await finishScene(18, 3000);
 
   mark('return');
   await cursor.clickAt(page.getByRole('button', { name: 'Close', exact: true }));
@@ -508,8 +508,9 @@ async function storyboard(page, cursor) {
 
 async function record(resources, mode) {
   const page = await openApp(resources);
+  await page.getByRole('button', { name: 'Try with sample data', exact: true }).click();
+  await stableMap(page);
   const cursor = await installCursor(page);
-  await cursor.reveal(page.getByRole('button', { name: 'Try with sample data', exact: true }));
   const directory = path.join(resources.temp, mode);
   let capture;
   let marks;
@@ -618,10 +619,8 @@ async function encode(recording, temp, version) {
   let webpBytes;
   let settings;
   for (const [quality, fps] of [
-    [60, 12],
-    [50, 12],
-    [50, 10],
-    // A slow machine stretches the tour (34s instead of 25s once); fewer frames keeps text sharp.
+    [78, 15],
+    [65, 10],
     [50, 8],
   ]) {
     log(`Encoding README WebP: quality ${quality}, ${fps} fps.`);
@@ -633,15 +632,15 @@ async function encode(recording, temp, version) {
       '-i',
       mp4,
       '-vf',
-      `fps=${fps},scale=960:-2:flags=lanczos`,
+      `fps=${fps},scale=1152:-2:flags=lanczos`,
       '-c:v',
-      'libwebp',
+      'libwebp_anim',
       '-lossless',
       '0',
       '-quality',
       String(quality),
       '-compression_level',
-      '6',
+      '4',
       '-loop',
       '0',
       '-an',
@@ -676,7 +675,7 @@ async function encode(recording, temp, version) {
   await writeFile(path.join(OUTPUT, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
   if (webpBytes > MAX_WEBP_BYTES) {
     throw new Error(
-      `README WebP is ${(webpBytes / 1_000_000).toFixed(2)} MB after quality 60/50 and 12/10/8 fps retries (limit 6 MB). MP4 and manifest saved; docs/demo.webp was not replaced.`,
+      `README WebP is ${(webpBytes / 1_000_000).toFixed(2)} MB after all encoding attempts (limit 6 MB). MP4 and manifest saved; docs/demo.webp was not replaced.`,
     );
   }
   await mkdir(path.join(REPO_ROOT, 'docs'), { recursive: true });
@@ -719,8 +718,8 @@ async function main() {
   process.once('exit', onExit);
   try {
     const encoders = await run('ffmpeg', ['-hide_banner', '-encoders']);
-    if (!/\blibx264\b/.test(encoders) || !/\blibwebp\b/.test(encoders)) {
-      throw new Error('ffmpeg must include the libx264 and libwebp encoders.');
+    if (!/\blibx264\b/.test(encoders) || !/\blibwebp_anim\b/.test(encoders)) {
+      throw new Error('ffmpeg must include the libx264 and libwebp_anim encoders.');
     }
     await run('ffprobe', ['-version']);
     const { version } = JSON.parse(await readFile(path.join(REPO_ROOT, 'package.json'), 'utf8'));

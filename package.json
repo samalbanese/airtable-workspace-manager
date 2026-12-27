@@ -1,6 +1,6 @@
 {
   "name": "airtable-workspace-manager",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Desktop app for visualizing and managing Airtable workspace architecture",
   "license": "MIT",
@@ -39,6 +39,7 @@
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
+    "@fontsource-variable/space-grotesk": "^6.0.1",
     "better-sqlite3": "^13.0.3",
     "cytoscape": "^3.34.3",
     "cytoscape-cose-bilkent": "^4.1.0",

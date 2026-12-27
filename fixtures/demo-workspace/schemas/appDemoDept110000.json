@@ -1,0 +1,99 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept110100",
+      "name": "Launches",
+      "primaryFieldId": "fldDemoDept110101",
+      "fields": [
+        { "id": "fldDemoDept110101", "name": "Store Code", "type": "singleLineText" },
+        { "id": "fldDemoDept110102", "name": "City", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept110103",
+          "name": "Opening Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept110104", "name": "Budget", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept110105", "name": "Lease Signed", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept110188", "name": "Stores from Retail Stores", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept119900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept110200",
+      "name": "Milestones",
+      "primaryFieldId": "fldDemoDept110201",
+      "fields": [
+        { "id": "fldDemoDept110201", "name": "Milestone", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept110202",
+          "name": "Due Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept110203", "name": "Team", "type": "singleLineText" },
+        { "id": "fldDemoDept110204", "name": "Ready", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept110288", "name": "Launches", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept110100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept110300",
+      "name": "Fixtures",
+      "primaryFieldId": "fldDemoDept110301",
+      "fields": [
+        { "id": "fldDemoDept110301", "name": "Fixture", "type": "singleLineText" },
+        { "id": "fldDemoDept110302", "name": "Vendor", "type": "singleLineText" },
+        { "id": "fldDemoDept110303", "name": "Units", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept110304", "name": "Cost", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept110388", "name": "Launches", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept110100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept110400",
+      "name": "Permits",
+      "primaryFieldId": "fldDemoDept110401",
+      "fields": [
+        { "id": "fldDemoDept110401", "name": "Permit", "type": "singleLineText" },
+        { "id": "fldDemoDept110402", "name": "Authority", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept110403",
+          "name": "Received",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept110404", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept110488", "name": "Launches", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept110100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept119900",
+      "name": "Stores from Retail Stores",
+      "primaryFieldId": "fldDemoDept119901",
+      "fields": [
+        { "id": "fldDemoDept119901", "name": "Store Name", "type": "singleLineText" },
+        { "id": "fldDemoDept119902", "name": "Address", "type": "multilineText" },
+        { "id": "fldDemoDept119903", "name": "Phone", "type": "phoneNumber" },
+        { "id": "fldDemoDept119904", "name": "Opening Hours", "type": "multilineText" },
+        { "id": "fldDemoDept119905", "name": "Square Feet", "type": "number", "options": { "precision": 0 } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoRetail0001",
+        "sourceTableId": "tblDemoStor000001"
+      }
+    }
+  ]
+}

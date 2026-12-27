@@ -1,0 +1,85 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept190100",
+      "name": "Collections Index",
+      "primaryFieldId": "fldDemoDept190101",
+      "fields": [
+        { "id": "fldDemoDept190101", "name": "Collection Name", "type": "singleLineText" },
+        { "id": "fldDemoDept190102", "name": "Curator", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept190103",
+          "name": "Published",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept190104", "name": "Public", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept190188", "name": "Assets from Content Studio", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept199900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept190200",
+      "name": "Logos",
+      "primaryFieldId": "fldDemoDept190201",
+      "fields": [
+        { "id": "fldDemoDept190201", "name": "Version", "type": "singleLineText" },
+        { "id": "fldDemoDept190202", "name": "Format", "type": "singleLineText" },
+        { "id": "fldDemoDept190203", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept190204", "name": "Usage Notes", "type": "singleLineText" },
+        { "id": "fldDemoDept190288", "name": "Collections Index", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept190100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept190300",
+      "name": "Typefaces",
+      "primaryFieldId": "fldDemoDept190301",
+      "fields": [
+        { "id": "fldDemoDept190301", "name": "Family", "type": "singleLineText" },
+        { "id": "fldDemoDept190302", "name": "Weight", "type": "singleLineText" },
+        { "id": "fldDemoDept190303", "name": "License", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept190304",
+          "name": "Expires",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept190388", "name": "Collections Index", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept190100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept190400",
+      "name": "Color Tokens",
+      "primaryFieldId": "fldDemoDept190401",
+      "fields": [
+        { "id": "fldDemoDept190401", "name": "Token", "type": "singleLineText" },
+        { "id": "fldDemoDept190402", "name": "Hex Value", "type": "singleLineText" },
+        { "id": "fldDemoDept190403", "name": "Purpose", "type": "singleLineText" },
+        { "id": "fldDemoDept190404", "name": "Accessible", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept190488", "name": "Collections Index", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept190100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept199900",
+      "name": "Assets from Content Studio",
+      "primaryFieldId": "fldDemoDept199901",
+      "fields": [
+        { "id": "fldDemoDept199901", "name": "Asset Name", "type": "singleLineText" },
+        { "id": "fldDemoDept199902", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoContent001",
+        "sourceTableId": "tblDemoAsst000001"
+      }
+    }
+  ]
+}

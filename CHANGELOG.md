@@ -7,7 +7,17 @@ project uses semantic versioning once a stable release ships.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
+Open **Settings** and choose **Try with sample data** to explore 40 fictional bases without an Airtable account. Turn on **Trace Mode** and select **Product Catalog** to see where its data goes.
+
 ### Added
+
+- A redesigned workspace with live counts for bases, tables, fields and connections. Hide the base list for a wider map.
+- Two new layouts. Hub & spoke puts the busiest base in the middle. Clustered groups related bases and leaves room for names.
+- Cedar & Pine Goods now has 40 bases, 178 tables and 1,106 fields, with new history to explore.
+- Confirmed connections use solid lines and suspected connections use dashes. Trace Mode keeps longer paths in view.
+- Updated settings, table maps and workspace health dashboard.
 
 - Animated README demo (`docs/demo.webp`) recorded from the real app on the fictional sample
   workspace: the map, a selected base with its impact view, and the change log.
@@ -25,7 +35,7 @@ project uses semantic versioning once a stable release ships.
 
 ### Changed
 
-- Published under the earlier public alias: license holder, package author and the README download link.
+- Updated the public author name and download link.
 - `npm run release:snapshot` always commits as the public identity with Git hooks switched off, checks
   the finished commit's author and committer before going on, and stops if a Git identity
   variable names anyone else.
@@ -36,6 +46,10 @@ project uses semantic versioning once a stable release ships.
 - Updated the transitive `undici` packages (6.28.1 to 6.29.1, 7.29.1 to 7.30.1 and 8.11.2 to 8.12.3), the fix
   for the October 2026 undici advisories (TLS validation bypass, cache poisoning, denial of service),
   and `fast-uri` to 3.1.9 for its host confusion advisories.
+
+### Still in preview
+
+- Backups save records and attachments locally. Restore is still in development. The installers are unsigned.
 
 ## [0.1.0] - 2026-10-01
 

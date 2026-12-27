@@ -25,9 +25,9 @@ function loadWorkspace() {
 }
 
 describe('demo workspace', () => {
-  it('has fifteen bases with well-formed, unique, obviously fake ids', () => {
+  it('has at least forty bases with well-formed, unique, obviously fake ids', () => {
     const bases = listDemoBases();
-    expect(bases).toHaveLength(15);
+    expect(bases.length).toBeGreaterThanOrEqual(40);
 
     const seen = new Set();
     const expectFakeId = (id) => {
@@ -80,7 +80,7 @@ describe('demo workspace', () => {
     const bases = listDemoBases().map((b) => ({ ...b, schemaJson: JSON.stringify(getDemoBaseSchema(b.id)) }));
     const rels = detectRelationships(bases);
 
-    expect(rels.length).toBeGreaterThanOrEqual(12);
+    expect(rels.length).toBeGreaterThanOrEqual(40);
     expect(new Set(rels.map((r) => r.type))).toEqual(new Set(['sync', 'link', 'structural']));
 
     const catalogId = bases.find((b) => b.name === 'Product Catalog').id;

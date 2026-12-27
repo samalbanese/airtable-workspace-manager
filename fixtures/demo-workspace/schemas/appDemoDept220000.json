@@ -1,0 +1,87 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept220100",
+      "name": "Lab Tests",
+      "primaryFieldId": "fldDemoDept220101",
+      "fields": [
+        { "id": "fldDemoDept220101", "name": "Test Code", "type": "singleLineText" },
+        { "id": "fldDemoDept220102", "name": "Method", "type": "singleLineText" },
+        { "id": "fldDemoDept220103", "name": "Technician", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept220104",
+          "name": "Test Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept220105", "name": "Passed", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept220188", "name": "Prototypes from Product Development", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept229900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept220200",
+      "name": "Specimens",
+      "primaryFieldId": "fldDemoDept220201",
+      "fields": [
+        { "id": "fldDemoDept220201", "name": "Batch", "type": "singleLineText" },
+        { "id": "fldDemoDept220202", "name": "Material", "type": "singleLineText" },
+        { "id": "fldDemoDept220203", "name": "Weight", "type": "number", "options": { "precision": 0 } },
+        {
+          "id": "fldDemoDept220204",
+          "name": "Prepared",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept220288", "name": "Lab Tests", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept220100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept220300",
+      "name": "Readings",
+      "primaryFieldId": "fldDemoDept220301",
+      "fields": [
+        { "id": "fldDemoDept220301", "name": "Parameter", "type": "singleLineText" },
+        { "id": "fldDemoDept220302", "name": "Unit", "type": "singleLineText" },
+        { "id": "fldDemoDept220303", "name": "Value", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept220304", "name": "Within Range", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept220388", "name": "Specimens", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept220200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept229900",
+      "name": "Prototypes from Product Development",
+      "primaryFieldId": "fldDemoDept229901",
+      "fields": [
+        { "id": "fldDemoDept229901", "name": "Prototype", "type": "singleLineText" },
+        { "id": "fldDemoDept229902", "name": "Round", "type": "number", "options": { "precision": 0 } },
+        {
+          "id": "fldDemoDept229903",
+          "name": "Received",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept229904", "name": "Feedback", "type": "multilineText" },
+        { "id": "fldDemoDept229905", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoProdDev001",
+        "sourceTableId": "tblDemoProt000001"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept030100",
+      "name": "Gift Requests",
+      "primaryFieldId": "fldDemoDept030101",
+      "fields": [
+        { "id": "fldDemoDept030101", "name": "Request", "type": "singleLineText" },
+        { "id": "fldDemoDept030102", "name": "Recipient", "type": "singleLineText" },
+        { "id": "fldDemoDept030103", "name": "Message", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept030104",
+          "name": "Due Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept030105", "name": "Handwritten", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept030188", "name": "Orders from Orders & Fulfillment", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept039900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept030200",
+      "name": "Paper Styles",
+      "primaryFieldId": "fldDemoDept030201",
+      "fields": [
+        { "id": "fldDemoDept030201", "name": "Pattern", "type": "singleLineText" },
+        { "id": "fldDemoDept030202", "name": "Color", "type": "singleLineText" },
+        { "id": "fldDemoDept030203", "name": "Roll Cost", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept030204", "name": "Recycled", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept030288", "name": "Gift Requests", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept030100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept030300",
+      "name": "Enclosures",
+      "primaryFieldId": "fldDemoDept030301",
+      "fields": [
+        { "id": "fldDemoDept030301", "name": "Card Type", "type": "singleLineText" },
+        { "id": "fldDemoDept030302", "name": "Greeting", "type": "singleLineText" },
+        { "id": "fldDemoDept030303", "name": "Quantity", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept030388", "name": "Gift Requests", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept030100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept039900",
+      "name": "Orders from Orders & Fulfillment",
+      "primaryFieldId": "fldDemoDept039901",
+      "fields": [
+        { "id": "fldDemoDept039901", "name": "Order Number", "type": "singleLineText" },
+        { "id": "fldDemoDept039902", "name": "Shipping Fee", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept039903", "name": "Gift Message", "type": "multilineText" },
+        { "id": "fldDemoDept039904", "name": "Rush", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoOrders0001",
+        "sourceTableId": "tblDemoOrdr000001"
+      }
+    }
+  ]
+}

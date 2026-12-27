@@ -1,0 +1,14 @@
+{
+  "changes": [
+    {
+      "daysAgo": 19,
+      "summary": "Added Running to Ad Groups",
+      "edits": [
+        {
+          "op": "addField",
+          "fieldId": "fldDemoDept170105"
+        }
+      ]
+    }
+  ]
+}

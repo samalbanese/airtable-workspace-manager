@@ -7,16 +7,16 @@
 const COLOR_PALETTE = [
   { primary: '#f97316', secondary: '#fb923c' }, // Orange
   { primary: '#eab308', secondary: '#facc15' }, // Yellow
-  { primary: '#22c55e', secondary: '#4ade80' }, // Green
+  { primary: '#32db95', secondary: '#66f5bb' }, // Green
   { primary: '#14b8a6', secondary: '#2dd4bf' }, // Teal
   { primary: '#06b6d4', secondary: '#22d3ee' }, // Cyan
-  { primary: '#3b82f6', secondary: '#60a5fa' }, // Blue
-  { primary: '#6366f1', secondary: '#818cf8' }, // Indigo
-  { primary: '#8b5cf6', secondary: '#a78bfa' }, // Violet
+  { primary: '#389dfa', secondary: '#69cfff' }, // Blue
+  { primary: '#7485ff', secondary: '#a2adff' }, // Indigo
+  { primary: '#a06aff', secondary: '#a78bfa' }, // Violet
   { primary: '#d946ef', secondary: '#e879f9' }, // Fuchsia
   { primary: '#ec4899', secondary: '#f472b6' }, // Pink
   { primary: '#ef4444', secondary: '#f87171' }, // Red
-  { primary: '#78716c', secondary: '#a8a29e' }, // Stone
+  { primary: '#8d9cc4', secondary: '#b8c2de' }, // Stone
 ];
 
 /**
@@ -84,8 +84,8 @@ export function generateThumbnailDataUrl(baseId, baseName, size = 40) {
   const colors = getColorForBase(baseId);
   const initials = getInitials(baseName);
   const gradId = baseId.substring(0, 8).replace(/[^a-zA-Z0-9]/g, '');
-  const fontSize = Math.round(size * 0.4);
-  const rx = Math.round(size * 0.2);
+  const fontSize = Math.round(size * 0.41);
+  const rx = Math.round(size * 0.22);
 
   // XML-escape initials for safe embedding
   const safeInitials = initials
@@ -95,7 +95,7 @@ export function generateThumbnailDataUrl(baseId, baseName, size = 40) {
     .replace(/"/g, '&quot;');
 
   // An SVG used as an image doesn't inherit the page font, so name one or it falls back to serif.
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><defs><linearGradient id="g${gradId}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${colors.primary}"/><stop offset="100%" stop-color="${colors.secondary}"/></linearGradient></defs><rect width="${size}" height="${size}" rx="${rx}" fill="url(#g${gradId})"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" fill="white" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="${fontSize}" font-weight="600">${safeInitials}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><defs><linearGradient id="g${gradId}" x1="0%" y1="100%" x2="90%" y2="0%"><stop offset="0%" stop-color="${colors.primary}"/><stop offset="100%" stop-color="${colors.secondary}"/></linearGradient></defs><rect width="${size}" height="${size}" rx="${rx}" fill="url(#g${gradId})"/><rect x="3" y="3" width="${size - 6}" height="${size - 6}" rx="${rx - 2}" stroke="#06152b" stroke-opacity=".32" fill="none"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" fill="#071021" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="${fontSize}" font-weight="750">${safeInitials}</text></svg>`;
 
   try {
     return `data:image/svg+xml,${encodeURIComponent(svg)}`;

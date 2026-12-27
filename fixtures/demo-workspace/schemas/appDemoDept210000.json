@@ -1,0 +1,87 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept210100",
+      "name": "Payouts",
+      "primaryFieldId": "fldDemoDept210101",
+      "fields": [
+        { "id": "fldDemoDept210101", "name": "Payout ID", "type": "singleLineText" },
+        { "id": "fldDemoDept210102", "name": "Period", "type": "singleLineText" },
+        { "id": "fldDemoDept210103", "name": "Commission", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        {
+          "id": "fldDemoDept210104",
+          "name": "Pay Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept210105", "name": "Sent", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept210188", "name": "Collaborations from Creator Partnerships", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept219900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept210200",
+      "name": "Referral Codes",
+      "primaryFieldId": "fldDemoDept210201",
+      "fields": [
+        { "id": "fldDemoDept210201", "name": "Code", "type": "singleLineText" },
+        { "id": "fldDemoDept210202", "name": "Discount", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept210203", "name": "Uses", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept210204", "name": "Active", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept210288", "name": "Payouts", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept210100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept210300",
+      "name": "Statements",
+      "primaryFieldId": "fldDemoDept210301",
+      "fields": [
+        { "id": "fldDemoDept210301", "name": "Statement", "type": "singleLineText" },
+        { "id": "fldDemoDept210302", "name": "Sales", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept210303", "name": "Adjustments", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        {
+          "id": "fldDemoDept210304",
+          "name": "Issued",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept210388", "name": "Payouts", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept210100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept219900",
+      "name": "Collaborations from Creator Partnerships",
+      "primaryFieldId": "fldDemoDept219901",
+      "fields": [
+        { "id": "fldDemoDept219901", "name": "Collab", "type": "singleLineText" },
+        { "id": "fldDemoDept219902", "name": "Campaign", "type": "singleLineText" },
+        { "id": "fldDemoDept219903", "name": "Fee", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        {
+          "id": "fldDemoDept219904",
+          "name": "Go Live Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept219905", "name": "Content Link", "type": "url" }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoCreators01",
+        "sourceTableId": "tblDemoColb000001"
+      }
+    }
+  ]
+}

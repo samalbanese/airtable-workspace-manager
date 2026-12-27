@@ -1,0 +1,86 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept240100",
+      "name": "Courses",
+      "primaryFieldId": "fldDemoDept240101",
+      "fields": [
+        { "id": "fldDemoDept240101", "name": "Course Title", "type": "singleLineText" },
+        { "id": "fldDemoDept240102", "name": "Instructor", "type": "singleLineText" },
+        { "id": "fldDemoDept240103", "name": "Hours", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept240104", "name": "Mandatory", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept240188", "name": "Team Directory from People & Hiring", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept249900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept240200",
+      "name": "Sessions",
+      "primaryFieldId": "fldDemoDept240201",
+      "fields": [
+        { "id": "fldDemoDept240201", "name": "Session", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept240202",
+          "name": "Class Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept240203", "name": "Room", "type": "singleLineText" },
+        { "id": "fldDemoDept240204", "name": "Seats", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept240288", "name": "Courses", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept240100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept240300",
+      "name": "Completions",
+      "primaryFieldId": "fldDemoDept240301",
+      "fields": [
+        { "id": "fldDemoDept240301", "name": "Learner", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept240302",
+          "name": "Completed",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept240303", "name": "Score", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept240304", "name": "Passed", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept240388", "name": "Sessions", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept240200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept249900",
+      "name": "Team Directory from People & Hiring",
+      "primaryFieldId": "fldDemoDept249901",
+      "fields": [
+        { "id": "fldDemoDept249901", "name": "Name", "type": "singleLineText" },
+        { "id": "fldDemoDept249902", "name": "Job Title", "type": "singleLineText" },
+        { "id": "fldDemoDept249903", "name": "Work Email", "type": "email" },
+        { "id": "fldDemoDept249904", "name": "Phone", "type": "phoneNumber" },
+        {
+          "id": "fldDemoDept249905",
+          "name": "Start Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoPeople0001",
+        "sourceTableId": "tblDemoTeam000001"
+      }
+    }
+  ]
+}

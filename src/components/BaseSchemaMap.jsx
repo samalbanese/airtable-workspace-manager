@@ -7,10 +7,10 @@ import { fitGraph } from '../utils/graphViewport';
 import { useResizeObserver } from '../hooks/useResizeObserver';
 import { logger } from '../utils/logger';
 
-const FIT_PADDING = 50;
+const FIT_PADDING = 46;
 
-// Table circles grow with their number of links, within a readable range
-const nodeSize = (ele) => Math.min(96, 56 + (ele.data('linkCount') || 0) * 6);
+// Grow table panels with link count and reserve room for wrapped names.
+const nodeSize = (ele) => Math.min(86, 58 + (ele.data('linkCount') || 0) * 4);
 
 export function BaseSchemaMap({ base, onBack }) {
   const { relationships: baseRelationships, namingConvention } = useAppContext();
@@ -181,19 +181,23 @@ export function BaseSchemaMap({ base, onBack }) {
         {
           selector: 'node',
           style: {
-            'background-color': '#6366f1',
-            label: 'data(label)',
+            'background-color': '#1a281f',
+            label: (ele) => ele.data('label') + '\n' + pluralize(ele.data('fieldCount'), 'field'),
             color: '#e2e8f0',
             'text-valign': 'center',
             'text-halign': 'center',
-            'font-size': '12px',
-            'font-weight': '500',
+            'font-size': '13px',
+            'line-height': 1.2,
+            'font-family': 'Segoe UI, sans-serif',
+            'font-weight': '600',
             'text-wrap': 'wrap',
-            'text-max-width': '100px',
-            width: nodeSize,
+            'text-max-width': '124px',
+            width: (ele) => nodeSize(ele) + 78,
+            shape: 'roundrectangle',
+            'corner-radius': 10,
             height: nodeSize,
-            'border-width': 3,
-            'border-color': '#4f46e5',
+            'border-width': 2,
+            'border-color': '#c3f65a',
             'transition-property': 'opacity, background-color, border-color',
             'transition-duration': '0.2s',
           },
@@ -201,8 +205,8 @@ export function BaseSchemaMap({ base, onBack }) {
         {
           selector: 'node:selected',
           style: {
-            'background-color': '#818cf8',
-            'border-color': '#c7d2fe',
+            'background-color': '#334362',
+            'border-color': '#80d2ff',
             'border-width': 4,
           },
         },
@@ -215,20 +219,26 @@ export function BaseSchemaMap({ base, onBack }) {
         {
           selector: 'node.highlighted',
           style: {
-            'background-color': '#22c55e',
-            'border-color': '#16a34a',
+            'background-color': '#103533',
+            'border-color': '#39dfc1',
           },
         },
         {
           selector: 'edge',
           style: {
             width: 2,
-            'line-color': '#64748b',
-            'target-arrow-color': '#64748b',
+            'line-color': '#7790aa',
+            'target-arrow-color': '#7790aa',
             'target-arrow-shape': 'triangle',
             'curve-style': 'bezier',
-            label: 'data(label)',
-            'font-size': '10px',
+            label: (edge) => {
+              const name = edge.data('label');
+              return name.length > 20 ? name.slice(0, 19) + '…' : name;
+            },
+            'font-size': '11px',
+            'text-background-opacity': 0.93,
+            'text-background-color': '#090e15',
+            'text-background-padding': 3,
             color: '#94a3b8',
             'text-rotation': 'autorotate',
             'text-margin-y': -10,
@@ -240,7 +250,7 @@ export function BaseSchemaMap({ base, onBack }) {
           selector: 'edge[?isTwoWay]',
           style: {
             'source-arrow-shape': 'triangle',
-            'source-arrow-color': '#64748b',
+            'source-arrow-color': '#7790aa',
           },
         },
         {
@@ -252,9 +262,9 @@ export function BaseSchemaMap({ base, onBack }) {
         {
           selector: 'edge.highlighted',
           style: {
-            'line-color': '#22c55e',
-            'target-arrow-color': '#22c55e',
-            'source-arrow-color': '#22c55e',
+            'line-color': '#39dfc1',
+            'target-arrow-color': '#39dfc1',
+            'source-arrow-color': '#39dfc1',
             width: 3,
           },
         },
@@ -286,7 +296,14 @@ export function BaseSchemaMap({ base, onBack }) {
     });
 
     const layout = cy.layout(getLayoutConfig(layoutType));
-    layout.one('layoutstop', () => fitGraph(cy, { padding: FIT_PADDING }));
+    layout.one('layoutstop', () => {
+      // Turn tall force-directed chains sideways so text stays readable in wide windows.
+      const box = cy.nodes().boundingBox();
+      if (layoutType === 'cose' && box.h > box.w && cy.width() > cy.height()) {
+        cy.nodes().positions((node) => ({ x: node.position('y'), y: -node.position('x') }));
+      }
+      fitGraph(cy, { padding: FIT_PADDING });
+    });
     layout.run();
 
     return () => {
@@ -315,7 +332,7 @@ export function BaseSchemaMap({ base, onBack }) {
 
         // Highlight selected and connected
         selectedNode.removeClass('dimmed');
-        connectedNodes.removeClass('dimmed').addClass('highlighted');
+        connectedNodes.removeClass('dimmed').difference(selectedNode).addClass('highlighted');
         connectedEdges.removeClass('dimmed').addClass('highlighted');
       }
     }
@@ -389,9 +406,9 @@ export function BaseSchemaMap({ base, onBack }) {
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-background">
+    <div className="schema-map flex-1 min-h-0 flex flex-col bg-background">
       {/* Header */}
-      <div className="h-14 bg-surface border-b border-border flex items-center px-4 gap-4">
+      <div className="schema-toolbar bg-surface border-b border-border flex items-center px-4 gap-4">
         <button
           onClick={onBack}
           className="flex items-center gap-2 text-textSecondary hover:text-textPrimary transition-colors"
@@ -402,7 +419,7 @@ export function BaseSchemaMap({ base, onBack }) {
           <span>Back to Workspace</span>
         </button>
         <div className="h-6 w-px bg-border" />
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           {namingConvention?.enabled && (
             <div
               className={`w-3 h-3 rounded-full ${base?.matchesConvention ? 'bg-nodeMatch' : 'bg-nodeOther'}`}
@@ -411,9 +428,11 @@ export function BaseSchemaMap({ base, onBack }) {
               }
             />
           )}
-          <h2 className="text-lg font-semibold text-textPrimary">{base?.name}</h2>
+          <h2 title={base?.name} className="text-lg font-semibold text-textPrimary truncate">
+            {base?.name}
+          </h2>
         </div>
-        <span className="text-sm text-textMuted">
+        <span className="schema-count text-sm text-textMuted">
           {pluralize(tableCount, 'table')} · {pluralize(linkCount, 'table link')} ·{' '}
           {pluralize(baseConnectionCount, 'connection')} to other bases
         </span>
@@ -469,7 +488,7 @@ export function BaseSchemaMap({ base, onBack }) {
       {/* Main content */}
       <div className="flex-1 flex overflow-hidden">
         {/* Graph */}
-        <div ref={graphAreaRef} className="flex-1 relative">
+        <div ref={graphAreaRef} className="map-canvas flex flex-col flex-1 min-w-0 relative">
           {loadingSchema ? (
             <div className="absolute inset-0 flex items-center justify-center">
               <p className="text-textMuted">Loading schema...</p>
@@ -479,19 +498,19 @@ export function BaseSchemaMap({ base, onBack }) {
               <p className="text-textMuted">No tables found in this base</p>
             </div>
           ) : (
-            <div ref={containerRef} className="absolute inset-0" />
+            <div ref={containerRef} className="flex-1 min-h-0 relative" />
           )}
 
           {/* Legend */}
-          <div className="absolute top-4 left-4 bg-surface/90 backdrop-blur rounded-lg p-3 border border-border">
-            <h3 className="text-xs font-medium text-textPrimary mb-2">Legend</h3>
-            <div className="space-y-1.5 text-xs">
+          <div className="schema-legend bg-surface border-t border-border">
+            <h3 className="sr-only">Legend</h3>
+            <div className="flex flex-wrap items-center gap-4 text-xs">
               <div className="flex items-center gap-2">
-                <div className="w-4 h-4 rounded-full bg-accent" />
-                <span className="text-textSecondary">Table (size = links)</span>
+                <div className="w-4 h-3 rounded-sm border border-accent bg-accent/10" />
+                <span className="text-textSecondary">Table size reflects link count</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-4 h-4 rounded-full bg-success" />
+                <div className="w-4 h-3 rounded-sm border border-success bg-success/10" />
                 <span className="text-textSecondary">Connected to selected</span>
               </div>
               <div className="flex items-center gap-2">
@@ -507,15 +526,11 @@ export function BaseSchemaMap({ base, onBack }) {
                 <span className="text-textSecondary">Two-way link</span>
               </div>
             </div>
-            {focusMode && (
-              <p className="text-[10px] text-textMuted mt-2 pt-2 border-t border-border">
-                Click a table to focus
-              </p>
-            )}
+            {focusMode && <p className="text-xs text-textMuted">Click a table to focus</p>}
           </div>
 
           {/* Zoom controls */}
-          <div className="absolute bottom-4 right-4 flex flex-col gap-2">
+          <div className="absolute top-3 right-3 flex gap-1">
             <button
               onClick={() => cyRef.current?.zoom(cyRef.current.zoom() * 1.2)}
               className="w-8 h-8 bg-surface border border-border rounded-lg flex items-center justify-center hover:bg-surfaceLight transition-colors"

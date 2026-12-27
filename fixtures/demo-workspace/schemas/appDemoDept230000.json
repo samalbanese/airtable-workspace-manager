@@ -1,0 +1,99 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept230100",
+      "name": "Packaging Briefs",
+      "primaryFieldId": "fldDemoDept230101",
+      "fields": [
+        { "id": "fldDemoDept230101", "name": "Brief", "type": "singleLineText" },
+        { "id": "fldDemoDept230102", "name": "Designer", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept230103",
+          "name": "Deadline",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept230104", "name": "Target Cost", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept230105", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept230188", "name": "Concepts from Product Development", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept239900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept230200",
+      "name": "Dielines",
+      "primaryFieldId": "fldDemoDept230201",
+      "fields": [
+        { "id": "fldDemoDept230201", "name": "Revision", "type": "singleLineText" },
+        { "id": "fldDemoDept230202", "name": "Width", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept230203", "name": "Height", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept230204", "name": "Depth", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept230205", "name": "Unit", "type": "singleLineText" },
+        { "id": "fldDemoDept230288", "name": "Packaging Briefs", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept230100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept230300",
+      "name": "Proofs",
+      "primaryFieldId": "fldDemoDept230301",
+      "fields": [
+        { "id": "fldDemoDept230301", "name": "Proof Code", "type": "singleLineText" },
+        { "id": "fldDemoDept230302", "name": "Printer", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept230303",
+          "name": "Received",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept230304", "name": "Accepted", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept230388", "name": "Packaging Briefs", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept230100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept230400",
+      "name": "Print Runs",
+      "primaryFieldId": "fldDemoDept230401",
+      "fields": [
+        { "id": "fldDemoDept230401", "name": "Run ID", "type": "singleLineText" },
+        { "id": "fldDemoDept230402", "name": "Quantity", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept230403", "name": "Cost", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        {
+          "id": "fldDemoDept230404",
+          "name": "Start Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept230488", "name": "Packaging Briefs", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept230100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept239900",
+      "name": "Concepts from Product Development",
+      "primaryFieldId": "fldDemoDept239901",
+      "fields": [
+        { "id": "fldDemoDept239901", "name": "Concept Name", "type": "singleLineText" },
+        { "id": "fldDemoDept239902", "name": "Pitch", "type": "multilineText" },
+        { "id": "fldDemoDept239903", "name": "Target Retail Price", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept239904", "name": "Target Cost", "type": "currency", "options": { "precision": 2, "symbol": "$" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoProdDev001",
+        "sourceTableId": "tblDemoCncp000001"
+      }
+    }
+  ]
+}

@@ -3,7 +3,16 @@ import { useAppContext } from '../context/AppContext';
 import { useOutsideClick } from '../hooks/useOutsideClick';
 import { parseTimestamp } from '../utils/format';
 
-export function Header({ onSettingsClick, onRefresh, onExport, onSearch, onHealth, onInsights }) {
+export function Header({
+  libraryOpen,
+  onToggleLibrary,
+  onSettingsClick,
+  onRefresh,
+  onExport,
+  onSearch,
+  onHealth,
+  onInsights,
+}) {
   const { isLoading, lastSync, activeAccount, accounts, switchAccount, isSwitchingAccount } = useAppContext();
   const [showAccountMenu, setShowAccountMenu] = useState(false);
   const menuRef = useRef(null);
@@ -28,17 +37,40 @@ export function Header({ onSettingsClick, onRefresh, onExport, onSearch, onHealt
     <header className="h-14 bg-surface border-b border-border flex items-center justify-between px-4 shrink-0">
       <div className="flex items-center gap-3">
         <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center">
-          <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="#0c1319">
             <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+              d="M2 7 12 2l10 5-10 5zM2 10l10 5 10-5v3l-10 5-10-5zM2 16l10 5 10-5v3l-10 5-10-5z"
+              transform="translate(0 -1)"
             />
           </svg>
         </div>
         <h1 className="text-lg font-semibold text-textPrimary">Workspace Manager</h1>
 
+        {onToggleLibrary && (
+          <button
+            className="library-switch"
+            aria-expanded={libraryOpen}
+            aria-controls="base-library"
+            title={libraryOpen ? 'Hide base list' : 'Show base list'}
+            onClick={onToggleLibrary}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <path d="M10 4v16" />
+              {libraryOpen && (
+                <rect x="4" y="5" width="5" height="14" rx="1" fill="currentColor" stroke="none" />
+              )}
+            </svg>
+          </button>
+        )}
         {/* Account Switcher */}
         {accounts && accounts.length > 0 && (
           <div className="relative" ref={menuRef}>
@@ -108,8 +140,8 @@ export function Header({ onSettingsClick, onRefresh, onExport, onSearch, onHealt
         )}
       </div>
 
-      <div className="flex items-center gap-4">
-        {lastSync && <span className="text-sm text-textMuted">Last sync: {formatLastSync(lastSync)}</span>}
+      <div className="flex items-center gap-1 header-actions">
+        {lastSync && <span className="last-sync">Last sync: {formatLastSync(lastSync)}</span>}
 
         <button
           onClick={onSearch}
@@ -125,6 +157,7 @@ export function Header({ onSettingsClick, onRefresh, onExport, onSearch, onHealt
               d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
             />
           </svg>
+          <span>Search</span>
         </button>
 
         <button
@@ -163,6 +196,7 @@ export function Header({ onSettingsClick, onRefresh, onExport, onSearch, onHealt
               d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
             />
           </svg>
+          <span>Export</span>
         </button>
 
         <button
@@ -179,6 +213,7 @@ export function Header({ onSettingsClick, onRefresh, onExport, onSearch, onHealt
               d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
             />
           </svg>
+          <span>Health</span>
         </button>
 
         {onInsights && (
@@ -196,6 +231,7 @@ export function Header({ onSettingsClick, onRefresh, onExport, onSearch, onHealt
                 d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
               />
             </svg>
+            <span>AI Insights</span>
           </button>
         )}
 

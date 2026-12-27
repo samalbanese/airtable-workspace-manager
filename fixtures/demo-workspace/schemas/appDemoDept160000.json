@@ -1,0 +1,95 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept160100",
+      "name": "Trips",
+      "primaryFieldId": "fldDemoDept160101",
+      "fields": [
+        { "id": "fldDemoDept160101", "name": "Trip Name", "type": "singleLineText" },
+        { "id": "fldDemoDept160102", "name": "Traveler", "type": "singleLineText" },
+        { "id": "fldDemoDept160103", "name": "Destination", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept160104",
+          "name": "Departure",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept160105", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept160188", "name": "Expenses from Finance & Invoicing", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept169900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept160200",
+      "name": "Receipts",
+      "primaryFieldId": "fldDemoDept160201",
+      "fields": [
+        { "id": "fldDemoDept160201", "name": "Merchant", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept160202",
+          "name": "Receipt Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept160203", "name": "Amount", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept160204", "name": "Reimbursed", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept160288", "name": "Trips", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept160100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept160300",
+      "name": "Allowances",
+      "primaryFieldId": "fldDemoDept160301",
+      "fields": [
+        { "id": "fldDemoDept160301", "name": "Location", "type": "singleLineText" },
+        { "id": "fldDemoDept160302", "name": "Daily Cap", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        {
+          "id": "fldDemoDept160303",
+          "name": "Effective",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept160388", "name": "Receipts", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept160200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept169900",
+      "name": "Expenses from Finance & Invoicing",
+      "primaryFieldId": "fldDemoDept169901",
+      "fields": [
+        { "id": "fldDemoDept169901", "name": "Description", "type": "singleLineText" },
+        { "id": "fldDemoDept169902", "name": "Amount", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        {
+          "id": "fldDemoDept169903",
+          "name": "Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept169904", "name": "Reimbursable", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoFinance001",
+        "sourceTableId": "tblDemoExpn000001"
+      }
+    }
+  ]
+}

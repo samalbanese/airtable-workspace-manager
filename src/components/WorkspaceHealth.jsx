@@ -4,9 +4,11 @@ import { parseTimestamp, pluralize } from '../utils/format';
 
 function StatCard({ label, value, sublabel }) {
   return (
-    <div className="bg-background rounded-lg p-3 flex flex-col">
+    <div className="health-stat rounded-lg p-3 flex flex-col">
       <span className="text-xs text-textMuted uppercase tracking-wider">{label}</span>
-      <span className="text-2xl font-bold text-textPrimary mt-1">{value}</span>
+      <span className="text-2xl font-bold text-textPrimary mt-1">
+        {typeof value === 'number' ? value.toLocaleString() : value}
+      </span>
       {sublabel && <span className="text-xs text-textMuted mt-0.5">{sublabel}</span>}
     </div>
   );
@@ -52,7 +54,7 @@ export function WorkspaceHealth({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-surface rounded-xl shadow-xl w-full max-w-2xl mx-4 overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="bg-surface rounded-xl shadow-xl w-full max-w-4xl mx-4 overflow-hidden max-h-[90vh] flex flex-col">
         {/* Header */}
         <div className="p-4 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -78,7 +80,7 @@ export function WorkspaceHealth({ isOpen, onClose }) {
         </div>
 
         {/* Content */}
-        <div className="p-4 overflow-y-auto">
+        <div className="health-body p-5 overflow-y-auto">
           {loading && (
             <div className="flex items-center justify-center py-12">
               <div className="animate-spin w-6 h-6 border-2 border-accent border-t-transparent rounded-full" />
@@ -96,11 +98,11 @@ export function WorkspaceHealth({ isOpen, onClose }) {
             <>
               {/* Overview */}
               <SectionTitle>Overview</SectionTitle>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="health-overview grid grid-cols-5 gap-3">
                 <StatCard label="Bases" value={stats.overview.totalBases} />
                 <StatCard label="Tables" value={stats.overview.totalTables} />
                 <StatCard label="Fields" value={stats.overview.totalFields} />
-                <StatCard label="Relationships" value={stats.overview.totalRelationships} />
+                <StatCard label="Connections" value={stats.overview.totalRelationships} />
                 <StatCard
                   label="Last Sync"
                   value={parseTimestamp(stats.overview.lastSyncTime)?.toLocaleDateString() ?? '--'}
@@ -132,12 +134,12 @@ export function WorkspaceHealth({ isOpen, onClose }) {
                 <StatCard label="Link" value={stats.relationshipHealth.byType.link} />
                 <StatCard label="Structural" value={stats.relationshipHealth.byType.structural} />
                 <StatCard
-                  label="Circular Deps"
+                  label="Circular paths"
                   value={stats.relationshipHealth.circularCount}
                   sublabel={stats.relationshipHealth.circularCount > 0 ? 'needs attention' : 'none detected'}
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3 mt-3">
+              <div className="confidence-counts grid grid-cols-2 gap-3 mt-3">
                 <StatCard label="Confirmed" value={stats.relationshipHealth.byConfidence.confirmed} />
                 <StatCard label="Suspected" value={stats.relationshipHealth.byConfidence.suspected} />
               </div>

@@ -38,6 +38,8 @@ function AppContent() {
     isDemoMode,
   } = useAppContext();
 
+  const [hideLibrary, setHideLibrary] = useState(false);
+
   // State for showing the detailed schema map view
   const [viewingBase, setViewingBase] = useState(null);
   // State for showing the tag manager modal
@@ -147,6 +149,8 @@ function AppContent() {
     <div className="flex flex-col h-screen bg-background">
       {isDemoMode && <DemoBanner />}
       <Header
+        libraryOpen={!hideLibrary}
+        onToggleLibrary={() => setHideLibrary((hidden) => !hidden)}
         onSettingsClick={handleSettingsClick}
         onRefresh={refreshSchemas}
         onExport={handleExport}
@@ -157,6 +161,7 @@ function AppContent() {
 
       <div className="flex flex-1 overflow-hidden">
         <Sidebar
+          hidden={hideLibrary}
           onViewSchema={handleViewSchema}
           onManageTags={handleManageTags}
           onOpenChangeLog={handleOpenChangeLog}
@@ -214,7 +219,18 @@ function AppContent() {
           {!isLoading && !error && bases.length === 0 && hasToken && (
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center max-w-md">
-                <div className="text-6xl mb-4">📊</div>
+                <div className="empty-mark">
+                  <svg
+                    width="36"
+                    height="36"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                  >
+                    <path d="M3 20V4h18v16zM3 9h18M9 9v11M3 14h18" />
+                  </svg>
+                </div>
                 <h2 className="text-xl font-semibold text-textPrimary mb-2">No Bases Found</h2>
                 <p className="text-textSecondary mb-4">
                   Click the refresh button to fetch your Airtable bases.
@@ -232,7 +248,18 @@ function AppContent() {
           {!isLoading && !error && !hasToken && (
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center max-w-md">
-                <div className="text-6xl mb-4">🔑</div>
+                <div className="empty-mark">
+                  <svg
+                    width="36"
+                    height="36"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                  >
+                    <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+                  </svg>
+                </div>
                 <h2 className="text-xl font-semibold text-textPrimary mb-2">Welcome to Workspace Manager</h2>
                 <p className="text-textSecondary mb-4">Connect your Airtable account to get started.</p>
                 <button

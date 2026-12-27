@@ -1,0 +1,86 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept100100",
+      "name": "Safety Walks",
+      "primaryFieldId": "fldDemoDept100101",
+      "fields": [
+        { "id": "fldDemoDept100101", "name": "Walk ID", "type": "singleLineText" },
+        { "id": "fldDemoDept100102", "name": "Lead", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept100103",
+          "name": "Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept100104", "name": "Clear", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept100188", "name": "Locations from Inventory & Warehouse", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept109900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept100200",
+      "name": "Hazards",
+      "primaryFieldId": "fldDemoDept100201",
+      "fields": [
+        { "id": "fldDemoDept100201", "name": "Hazard", "type": "singleLineText" },
+        { "id": "fldDemoDept100202", "name": "Area", "type": "singleLineText" },
+        { "id": "fldDemoDept100203", "name": "Priority", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept100204",
+          "name": "Reported",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept100205", "name": "Corrected", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept100288", "name": "Safety Walks", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept100100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept100300",
+      "name": "Equipment Checks",
+      "primaryFieldId": "fldDemoDept100301",
+      "fields": [
+        { "id": "fldDemoDept100301", "name": "Equipment", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept100302",
+          "name": "Due Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept100303", "name": "Inspector", "type": "singleLineText" },
+        { "id": "fldDemoDept100304", "name": "Passed", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept100388", "name": "Hazards", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept100200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept109900",
+      "name": "Locations from Inventory & Warehouse",
+      "primaryFieldId": "fldDemoDept109901",
+      "fields": [
+        { "id": "fldDemoDept109901", "name": "Location Name", "type": "singleLineText" },
+        { "id": "fldDemoDept109902", "name": "Address", "type": "multilineText" },
+        { "id": "fldDemoDept109903", "name": "Phone", "type": "phoneNumber" },
+        { "id": "fldDemoDept109904", "name": "Active", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoInventory1",
+        "sourceTableId": "tblDemoLocs000001"
+      }
+    }
+  ]
+}

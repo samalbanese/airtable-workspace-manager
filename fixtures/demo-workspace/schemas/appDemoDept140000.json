@@ -1,0 +1,97 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept140100",
+      "name": "Account Plans",
+      "primaryFieldId": "fldDemoDept140101",
+      "fields": [
+        { "id": "fldDemoDept140101", "name": "Plan Name", "type": "singleLineText" },
+        { "id": "fldDemoDept140102", "name": "Region", "type": "singleLineText" },
+        { "id": "fldDemoDept140103", "name": "Target", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        {
+          "id": "fldDemoDept140104",
+          "name": "Review Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept140105", "name": "Active", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept140188", "name": "Wholesale Orders from Wholesale Accounts", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept149900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept140200",
+      "name": "Terms",
+      "primaryFieldId": "fldDemoDept140201",
+      "fields": [
+        { "id": "fldDemoDept140201", "name": "Agreement", "type": "singleLineText" },
+        { "id": "fldDemoDept140202", "name": "Discount", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept140203", "name": "Credit Limit", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        {
+          "id": "fldDemoDept140204",
+          "name": "Expires",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept140288", "name": "Account Plans", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept140100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept140300",
+      "name": "Business Reviews",
+      "primaryFieldId": "fldDemoDept140301",
+      "fields": [
+        { "id": "fldDemoDept140301", "name": "Quarter", "type": "singleLineText" },
+        { "id": "fldDemoDept140302", "name": "Sales", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept140303", "name": "Notes", "type": "singleLineText" },
+        { "id": "fldDemoDept140304", "name": "Presented", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept140388", "name": "Terms", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept140200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept149900",
+      "name": "Wholesale Orders from Wholesale Accounts",
+      "primaryFieldId": "fldDemoDept149901",
+      "fields": [
+        { "id": "fldDemoDept149901", "name": "WO Number", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept149902",
+          "name": "Order Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        {
+          "id": "fldDemoDept149903",
+          "name": "Ship By",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept149904", "name": "Invoice Sent", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept149905", "name": "Contact email", "type": "email" }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoWholesale1",
+        "sourceTableId": "tblDemoWOrd000001"
+      }
+    }
+  ]
+}

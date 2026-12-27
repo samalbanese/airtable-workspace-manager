@@ -7,6 +7,7 @@ import { pluralize } from '../utils/format';
 import { getConnectionCounts } from '../utils/relationships';
 
 export function Sidebar({
+  hidden = false,
   onViewSchema,
   onManageTags,
   onOpenChangeLog,
@@ -142,7 +143,11 @@ export function Sidebar({
   const archivedCount = useMemo(() => bases.filter((b) => b.isArchived).length, [bases]);
 
   return (
-    <aside className="w-64 bg-surface border-r border-border flex flex-col shrink-0 relative">
+    <aside
+      id="base-library"
+      hidden={hidden}
+      className="base-library bg-surface border-r border-border flex-col shrink-0 relative"
+    >
       {/* Search */}
       <div className="p-3 border-b border-border">
         <div className="relative">
@@ -170,11 +175,11 @@ export function Sidebar({
       </div>
 
       {/* Filters */}
-      <div className="p-3 border-b border-border flex gap-2 flex-wrap">
+      <div className="library-filters flex gap-2 flex-wrap">
         {namingConvention?.enabled && (
           <button
             onClick={() => setFilterConventionOnly(!filterConventionOnly)}
-            className={`px-2 py-1 text-xs rounded-full transition-colors ${
+            className={`px-2 py-1 text-xs rounded-md transition-colors ${
               filterConventionOnly
                 ? 'bg-accent text-white'
                 : 'bg-surfaceLight text-textSecondary hover:bg-border'
@@ -185,7 +190,7 @@ export function Sidebar({
         )}
         <button
           onClick={() => setFilterConnectedOnly(!filterConnectedOnly)}
-          className={`px-2 py-1 text-xs rounded-full transition-colors ${
+          className={`px-2 py-1 text-xs rounded-md transition-colors ${
             filterConnectedOnly
               ? 'bg-accent text-white'
               : 'bg-surfaceLight text-textSecondary hover:bg-border'
@@ -196,7 +201,7 @@ export function Sidebar({
         {archivedCount > 0 && (
           <button
             onClick={toggleShowArchived}
-            className={`px-2 py-1 text-xs rounded-full transition-colors ${
+            className={`px-2 py-1 text-xs rounded-md transition-colors ${
               showArchived
                 ? 'bg-warning/20 text-warning'
                 : 'bg-surfaceLight text-textSecondary hover:bg-border'
@@ -207,7 +212,7 @@ export function Sidebar({
         )}
         <button
           onClick={() => setSelectMode(!selectMode)}
-          className={`px-2 py-1 text-xs rounded-full transition-colors ${
+          className={`px-2 py-1 text-xs rounded-md transition-colors ${
             selectMode ? 'bg-accent text-white' : 'bg-surfaceLight text-textSecondary hover:bg-border'
           }`}
         >
@@ -216,7 +221,7 @@ export function Sidebar({
       </div>
 
       {/* Quick Actions */}
-      <div className="p-3 border-b border-border space-y-2">
+      <div className="library-actions">
         <button
           onClick={onOpenChangeLog}
           className="w-full flex items-center gap-2 px-3 py-2 bg-surfaceLight hover:bg-border rounded-lg text-sm text-textSecondary transition-colors"
@@ -257,7 +262,7 @@ export function Sidebar({
 
       {/* Tags */}
       {allTags.length > 0 && (
-        <div className="p-3 border-b border-border">
+        <div className="p-3 border-b border-border max-h-28 overflow-y-auto">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs text-textMuted uppercase tracking-wider">Tags</span>
             {onManageTags && (
@@ -271,7 +276,7 @@ export function Sidebar({
               <button
                 key={tag}
                 onClick={() => toggleTag(tag)}
-                className={`px-2 py-0.5 text-xs rounded-full transition-colors ${
+                className={`px-2 py-0.5 text-xs rounded-md transition-colors ${
                   selectedTags.includes(tag)
                     ? 'bg-accent text-white'
                     : 'bg-surfaceLight text-textSecondary hover:bg-border'
@@ -293,7 +298,7 @@ export function Sidebar({
       )}
 
       {/* Base count and select-mode controls */}
-      <div className="px-3 py-2 text-xs text-textMuted flex items-center justify-between">
+      <div className="library-count flex items-center justify-between">
         <span>
           {filteredBases.length} of {pluralize(bases.length, 'base')}
         </span>
@@ -314,7 +319,7 @@ export function Sidebar({
         {filteredBases.map((base) => (
           <div
             key={base.id}
-            className={`group w-full px-3 py-2 flex items-center gap-2 transition-colors ${
+            className={`base-row group w-full px-3 py-2 flex items-center gap-2 transition-colors ${
               selectedBase?.id === base.id
                 ? 'bg-accent/20 border-l-2 border-accent'
                 : 'hover:bg-surfaceLight border-l-2 border-transparent'
@@ -331,31 +336,50 @@ export function Sidebar({
             <button
               onClick={() => (selectMode ? toggleSelectId(base.id) : selectBase(base))}
               onDoubleClick={() => !selectMode && onViewSchema?.(base)}
-              className={`flex-1 flex items-center gap-2 text-left min-w-0 ${base.isArchived ? 'opacity-50' : ''}`}
+              className={`flex-1 flex items-center gap-3 text-left min-w-0 ${base.isArchived ? 'opacity-50' : ''}`}
             >
-              <BaseThumbnail baseId={base.id} baseName={base.name} size="small" />
+              <BaseThumbnail baseId={base.id} baseName={base.name} size="medium" />
               <div className="flex-1 min-w-0">
                 <div className="text-sm text-textPrimary flex items-center gap-1 min-w-0">
-                  <span className="truncate">{base.name}</span>
-                  <PermissionBadge level={base.permissionLevel} className="text-[9px] px-1 py-0.5" />
+                  <span title={base.name} className="truncate font-medium">
+                    {base.name}
+                  </span>
                   {Boolean(base.isArchived) && (
                     <span className="text-[10px] px-1 py-0.5 bg-warning/20 text-warning rounded shrink-0">
                       archived
                     </span>
                   )}
                 </div>
-                <div className="text-xs text-textMuted">
-                  {pluralize(base.tableCount || 0, 'table')}
+                <div className="base-meta text-xs text-textMuted">
+                  <span>{pluralize(base.tableCount || 0, 'table')}</span>
                   {connectionCounts[base.id] > 0 && (
-                    <span className="ml-2">{pluralize(connectionCounts[base.id], 'connection')}</span>
+                    <span
+                      className="connection-count"
+                      title={pluralize(connectionCounts[base.id], 'connection')}
+                    >
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        aria-hidden="true"
+                      >
+                        <path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2" />
+                      </svg>
+                      <span className="sr-only">{pluralize(connectionCounts[base.id], 'connection')}</span>
+                      <span aria-hidden="true">{connectionCounts[base.id]}</span>
+                    </span>
                   )}
+                  <PermissionBadge level={base.permissionLevel} className="text-[10px]" />
                 </div>
               </div>
             </button>
             {!selectMode && (
               <button
                 onClick={() => onViewSchema?.(base)}
-                className="p-1 rounded hover:bg-border transition-colors opacity-0 group-hover:opacity-100"
+                className="p-1 rounded hover:bg-border transition-colors opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
                 title="View schema map"
                 aria-label={`View schema map for ${base.name}`}
               >

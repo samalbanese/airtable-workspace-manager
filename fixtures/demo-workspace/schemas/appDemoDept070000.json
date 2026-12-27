@@ -1,0 +1,97 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept070100",
+      "name": "Site Visits",
+      "primaryFieldId": "fldDemoDept070101",
+      "fields": [
+        { "id": "fldDemoDept070101", "name": "Visit", "type": "singleLineText" },
+        { "id": "fldDemoDept070102", "name": "Country", "type": "singleLineText" },
+        { "id": "fldDemoDept070103", "name": "Auditor", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept070104",
+          "name": "Visit Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept070105", "name": "Score", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept070188", "name": "Suppliers from Suppliers & Purchasing", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept079900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept070200",
+      "name": "Certifications",
+      "primaryFieldId": "fldDemoDept070201",
+      "fields": [
+        { "id": "fldDemoDept070201", "name": "Certificate", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept070202",
+          "name": "Issued",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        {
+          "id": "fldDemoDept070203",
+          "name": "Expires",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept070204", "name": "Valid", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept070288", "name": "Site Visits", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept070100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept070300",
+      "name": "Findings",
+      "primaryFieldId": "fldDemoDept070301",
+      "fields": [
+        { "id": "fldDemoDept070301", "name": "Finding", "type": "singleLineText" },
+        { "id": "fldDemoDept070302", "name": "Risk", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept070303",
+          "name": "Follow Up",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept070304", "name": "Closed", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept070388", "name": "Site Visits", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept070100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept079900",
+      "name": "Suppliers from Suppliers & Purchasing",
+      "primaryFieldId": "fldDemoDept079901",
+      "fields": [
+        { "id": "fldDemoDept079901", "name": "Supplier Name", "type": "singleLineText" },
+        { "id": "fldDemoDept079902", "name": "Contact Email", "type": "email" },
+        { "id": "fldDemoDept079903", "name": "Phone", "type": "phoneNumber" },
+        { "id": "fldDemoDept079904", "name": "Lead Time (days)", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept079905", "name": "Active", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoSupplier01",
+        "sourceTableId": "tblDemoSupp000001"
+      }
+    }
+  ]
+}

@@ -427,7 +427,7 @@ export function SetupModal({ onClose }) {
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-surface rounded-xl shadow-xl w-full max-w-md mx-4 overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="bg-surface rounded-xl shadow-xl w-full max-w-xl mx-4 overflow-hidden max-h-[90vh] flex flex-col">
         {/* Header */}
         <div className="p-4 border-b border-border flex items-center justify-between">
           <h2 className="text-lg font-semibold text-textPrimary">Settings</h2>
@@ -444,6 +444,20 @@ export function SetupModal({ onClose }) {
 
         {/* Content */}
         <div className="p-4 space-y-4 overflow-y-auto">
+          <div className="sample-entry">
+            <div>
+              <h3>Cedar &amp; Pine Goods</h3>
+              <p>Explore a fictional company’s workspace. No Airtable account needed.</p>
+            </div>
+            <button
+              type="button"
+              onClick={handleTryDemo}
+              disabled={isStartingDemo}
+              className="px-4 py-2 bg-accent hover:bg-accentHover text-white rounded-lg text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isStartingDemo ? 'Loading sample data...' : 'Try with sample data'}
+            </button>
+          </div>
           {/* Accounts Section */}
           <div>
             <div className="flex items-center justify-between mb-2">
@@ -647,19 +661,6 @@ export function SetupModal({ onClose }) {
                 airtable.com/create/tokens
               </a>
             </p>
-            <div className="mt-3">
-              <button
-                type="button"
-                onClick={handleTryDemo}
-                disabled={isStartingDemo}
-                className="px-4 py-2 bg-surfaceLight hover:bg-border text-textSecondary rounded-lg text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isStartingDemo ? 'Loading sample data...' : 'Try with sample data'}
-              </button>
-              <p className="mt-1 text-xs text-textMuted">
-                Explore a fictional company's workspace. No Airtable account needed.
-              </p>
-            </div>
           </div>
 
           {/* Test connection */}

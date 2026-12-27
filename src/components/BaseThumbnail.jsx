@@ -28,11 +28,13 @@ export function BaseThumbnail({ baseId, baseName, size = 'medium', className = '
 
   return (
     <div
-      className={`flex items-center justify-center rounded-lg font-semibold text-white shrink-0 ${font} ${className}`}
+      className={`flex items-center justify-center rounded-md font-bold shrink-0 ${font} ${className}`}
       style={{
         width: px,
         height: px,
-        background: `linear-gradient(135deg, ${colors.primary}, ${colors.secondary})`,
+        background: colors.secondary + '22',
+        color: colors.secondary,
+        border: '1px solid ' + colors.secondary + '52',
       }}
       title={baseName}
     >

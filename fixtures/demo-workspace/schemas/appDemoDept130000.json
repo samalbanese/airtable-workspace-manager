@@ -1,0 +1,109 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept130100",
+      "name": "Exhibitions",
+      "primaryFieldId": "fldDemoDept130101",
+      "fields": [
+        { "id": "fldDemoDept130101", "name": "Event Name", "type": "singleLineText" },
+        { "id": "fldDemoDept130102", "name": "Venue", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept130103",
+          "name": "Show Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept130104", "name": "Booth Fee", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept130105", "name": "Confirmed", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept130188", "name": "Accounts from Wholesale Accounts", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept139900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept130200",
+      "name": "Booths",
+      "primaryFieldId": "fldDemoDept130201",
+      "fields": [
+        { "id": "fldDemoDept130201", "name": "Booth Number", "type": "singleLineText" },
+        { "id": "fldDemoDept130202", "name": "Hall", "type": "singleLineText" },
+        { "id": "fldDemoDept130203", "name": "Area", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept130204", "name": "Power", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept130288", "name": "Exhibitions", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept130100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept130300",
+      "name": "Buyer Meetings",
+      "primaryFieldId": "fldDemoDept130301",
+      "fields": [
+        { "id": "fldDemoDept130301", "name": "Buyer", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept130302",
+          "name": "Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept130303", "name": "Interest", "type": "singleLineText" },
+        { "id": "fldDemoDept130304", "name": "Value", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept130388", "name": "Exhibitions", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept130100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept130400",
+      "name": "Show Leads",
+      "primaryFieldId": "fldDemoDept130401",
+      "fields": [
+        { "id": "fldDemoDept130401", "name": "Lead", "type": "singleLineText" },
+        { "id": "fldDemoDept130402", "name": "Category", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept130403",
+          "name": "Follow Up",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept130404", "name": "Converted", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept130488", "name": "Exhibitions", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept130100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept139900",
+      "name": "Accounts from Wholesale Accounts",
+      "primaryFieldId": "fldDemoDept139901",
+      "fields": [
+        { "id": "fldDemoDept139901", "name": "Account Name", "type": "singleLineText" },
+        { "id": "fldDemoDept139902", "name": "City", "type": "singleLineText" },
+        { "id": "fldDemoDept139903", "name": "State", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept139904",
+          "name": "Opening Order Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept139905", "name": "Credit Limit", "type": "currency", "options": { "precision": 2, "symbol": "$" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoWholesale1",
+        "sourceTableId": "tblDemoAcct000001"
+      }
+    }
+  ]
+}

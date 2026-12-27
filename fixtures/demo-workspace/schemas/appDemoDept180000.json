@@ -1,0 +1,65 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept180100",
+      "name": "Flows",
+      "primaryFieldId": "fldDemoDept180101",
+      "fields": [
+        { "id": "fldDemoDept180101", "name": "Flow Name", "type": "singleLineText" },
+        { "id": "fldDemoDept180102", "name": "Trigger", "type": "singleLineText" },
+        { "id": "fldDemoDept180103", "name": "Delay Hours", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept180104", "name": "Enabled", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept180188", "name": "Email Sends from Marketing Calendar", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept189900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept180200",
+      "name": "Messages",
+      "primaryFieldId": "fldDemoDept180201",
+      "fields": [
+        { "id": "fldDemoDept180201", "name": "Subject", "type": "singleLineText" },
+        { "id": "fldDemoDept180202", "name": "Preview", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept180203",
+          "name": "Sent",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept180204", "name": "Recipients", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept180288", "name": "Flows", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept180100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept180300",
+      "name": "Experiments",
+      "primaryFieldId": "fldDemoDept180301",
+      "fields": [
+        { "id": "fldDemoDept180301", "name": "Test Name", "type": "singleLineText" },
+        { "id": "fldDemoDept180302", "name": "Variant", "type": "singleLineText" },
+        { "id": "fldDemoDept180303", "name": "Opens", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept180304", "name": "Clicks", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept180305", "name": "Winner", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept180388", "name": "Messages", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept180200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept189900",
+      "name": "Email Sends from Marketing Calendar",
+      "primaryFieldId": "fldDemoDept189901",
+      "fields": [
+        { "id": "fldDemoDept189901", "name": "Send Name", "type": "singleLineText" },
+        { "id": "fldDemoDept189902", "name": "Recipients", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept189903", "name": "Revenue", "type": "currency", "options": { "precision": 2, "symbol": "$" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoMarketing1",
+        "sourceTableId": "tblDemoMail000001"
+      }
+    }
+  ]
+}

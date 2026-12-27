@@ -15,13 +15,10 @@ export function DemoBanner() {
   };
 
   return (
-    <div className="flex items-center justify-center gap-3 bg-accent/20 border-b border-accent/40 px-4 py-2 text-sm text-textPrimary">
+    <div className="demo-strip">
+      <strong>Cedar &amp; Pine Goods</strong>
       <span>You're viewing sample data from a fictional company.</span>
-      <button
-        onClick={handleExit}
-        disabled={isExiting}
-        className="px-3 py-1 bg-accent hover:bg-accentHover text-white rounded-lg text-xs transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-      >
+      <button onClick={handleExit} disabled={isExiting} className="disabled:opacity-50">
         {isExiting ? 'Exiting...' : 'Exit sample data'}
       </button>
     </div>

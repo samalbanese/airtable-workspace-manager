@@ -1,0 +1,99 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept040100",
+      "name": "Subscriptions",
+      "primaryFieldId": "fldDemoDept040101",
+      "fields": [
+        { "id": "fldDemoDept040101", "name": "Subscription ID", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept040102",
+          "name": "Start Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept040103", "name": "Monthly Fee", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept040104", "name": "Paused", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept040105", "name": "Plan", "type": "singleLineText" },
+        { "id": "fldDemoDept040188", "name": "Customers from Orders & Fulfillment", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept049900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept040200",
+      "name": "Box Editions",
+      "primaryFieldId": "fldDemoDept040201",
+      "fields": [
+        { "id": "fldDemoDept040201", "name": "Theme", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept040202",
+          "name": "Ship By",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept040203", "name": "Units", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept040204", "name": "Packed", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept040288", "name": "Subscriptions", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept040100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept040300",
+      "name": "Box Components",
+      "primaryFieldId": "fldDemoDept040301",
+      "fields": [
+        { "id": "fldDemoDept040301", "name": "Component", "type": "singleLineText" },
+        { "id": "fldDemoDept040302", "name": "Unit Cost", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept040303", "name": "Units Per Box", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept040304", "name": "Supplier Code", "type": "singleLineText" },
+        { "id": "fldDemoDept040388", "name": "Box Editions", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept040200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept040400",
+      "name": "Renewal Runs",
+      "primaryFieldId": "fldDemoDept040401",
+      "fields": [
+        { "id": "fldDemoDept040401", "name": "Batch", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept040402",
+          "name": "Run Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept040403", "name": "Renewals", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept040404", "name": "Revenue", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept040488", "name": "Box Components", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept040300", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept049900",
+      "name": "Customers from Orders & Fulfillment",
+      "primaryFieldId": "fldDemoDept049901",
+      "fields": [
+        { "id": "fldDemoDept049901", "name": "Full Name", "type": "singleLineText" },
+        { "id": "fldDemoDept049902", "name": "Email", "type": "email" },
+        { "id": "fldDemoDept049903", "name": "Phone", "type": "phoneNumber" },
+        { "id": "fldDemoDept049904", "name": "Shipping Address", "type": "multilineText" },
+        { "id": "fldDemoDept049905", "name": "City", "type": "singleLineText" }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoOrders0001",
+        "sourceTableId": "tblDemoCust000001"
+      }
+    }
+  ]
+}

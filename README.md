@@ -1,8 +1,12 @@
 # Airtable Workspace Manager
 
-A free, open-source, local-first desktop app for visualizing and managing complex Airtable workspaces. See every base as a map, catch sync and link relationships you'd otherwise track by hand, and get an optional AI health check of your schema using your own Anthropic API key. Your Airtable data stays on your machine: nothing goes to any server this project runs.
+See which Airtable bases depend on each other before you change a field. This free, open-source desktop app maps your workspace and keeps a local history of table and field changes.
 
-![The app running on its fictional sample workspace: the base map lays itself out, Product Catalog is selected and its impact view shows what depends on it, then the change log lists an added and a changed field](docs/demo.webp)
+**[Download for Windows, Mac or Linux](https://github.com/samalbanese/airtable-workspace-manager/releases/latest)** · [Download the demo (MP4)](https://github.com/samalbanese/airtable-workspace-manager/releases/download/v0.2.0/workspace-manager-demo.mp4)
+
+To try it without an Airtable account, choose **Try with sample data**, turn on **Trace Mode** and click **Product Catalog**. The map highlights the paths through Cedar & Pine Goods, a fictional company with 40 bases.
+
+![The app running on its fictional sample workspace: the map shows 40 bases, Trace Mode highlights Product Catalog and its impact view shows what depends on it, then the change log lists an added and a changed field](docs/demo.webp)
 
 ## Requirements
 
@@ -10,14 +14,14 @@ Windows 10 or newer, macOS 13 (Ventura) or newer, or 64-bit Linux. Building from
 
 ## What it does today
 
-- **Workspace map:** every base in your workspace laid out as a graph (Cytoscape.js), with pan, zoom, and multiple layout options.
+- **Workspace map:** explore seven layouts, including Clustered and Hub & spoke. The top row counts bases, tables, fields and connections.
 - **Sync and link detection:** automatically finds tables that are synced or linked across bases and draws the relationships as edges, with confidence scoring.
 - **Schema history and diffs:** every refresh is compared against the last one, so you can see exactly what changed and when.
 - **Impact analysis:** before you touch a base, see what depends on it: upstream sources, downstream dependents, and circular dependency warnings.
 - **AI health check:** optional, using your own Anthropic API key. Unlocks base analysis, workspace-wide health scoring, and auto-generated documentation of anti-patterns and field purposes.
 - **Exports:** CSV, JSON, Markdown, and Mermaid diagram exports of your workspace inventory.
-- **Backups (preview):** incremental copies of records and attachments, kept on your computer. Each backup saves only what changed since the last one and becomes a restore point. Restoring from a restore point arrives in the next release.
-- **Sample data mode:** click "Try with sample data" to explore a fictional company's workspace (Cedar & Pine Goods) in an isolated database, no Airtable account required.
+- **Backups (preview):** incremental copies of records and attachments, kept on your computer. Each backup saves only what changed since the last one and becomes a restore point. Restore is still in development.
+- **Sample data mode:** click "Try with sample data" to explore the 40 bases of a fictional company (Cedar & Pine Goods) in an isolated database, no Airtable account required.
 
 ## How it spots a sync nobody wrote down
 
@@ -32,6 +36,10 @@ All screenshots use the built-in sample data.
 **Workspace map.** Every base as a node, with confirmed and suspected syncs drawn between them.
 
 ![Workspace map of the fictional Cedar & Pine Goods sample workspace, with bases as nodes and confirmed and suspected syncs as edges](docs/screenshots/map.webp)
+
+**Trace Mode.** Follow a base’s upstream and downstream connections across the map.
+
+![Product Catalog highlighted with its upstream and downstream connections](docs/screenshots/trace.webp)
 
 **Base detail.** Select a base to frame it with everything it connects to, and see its tables and field counts.
 

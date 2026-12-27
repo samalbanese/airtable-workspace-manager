@@ -1,0 +1,87 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept120100",
+      "name": "Installations",
+      "primaryFieldId": "fldDemoDept120101",
+      "fields": [
+        { "id": "fldDemoDept120101", "name": "Display Name", "type": "singleLineText" },
+        { "id": "fldDemoDept120102", "name": "Theme", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept120103",
+          "name": "Start Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        {
+          "id": "fldDemoDept120104",
+          "name": "End Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept120105", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept120188", "name": "Display Locations from Retail Stores", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept129900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept120200",
+      "name": "Props",
+      "primaryFieldId": "fldDemoDept120201",
+      "fields": [
+        { "id": "fldDemoDept120201", "name": "Prop", "type": "singleLineText" },
+        { "id": "fldDemoDept120202", "name": "Source", "type": "singleLineText" },
+        { "id": "fldDemoDept120203", "name": "Rental", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept120204", "name": "Returned", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept120288", "name": "Installations", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept120100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept120300",
+      "name": "Display Guides",
+      "primaryFieldId": "fldDemoDept120301",
+      "fields": [
+        { "id": "fldDemoDept120301", "name": "Guide", "type": "singleLineText" },
+        { "id": "fldDemoDept120302", "name": "Revision", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept120303", "name": "Designer", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept120304",
+          "name": "Published",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept120388", "name": "Props", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept120200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept129900",
+      "name": "Display Locations from Retail Stores",
+      "primaryFieldId": "fldDemoDept129901",
+      "fields": [
+        { "id": "fldDemoDept129901", "name": "Store Name", "type": "singleLineText" },
+        { "id": "fldDemoDept129902", "name": "Address", "type": "multilineText" },
+        { "id": "fldDemoDept129903", "name": "Phone", "type": "phoneNumber" },
+        { "id": "fldDemoDept129904", "name": "Opening Hours", "type": "multilineText" },
+        { "id": "fldDemoDept129905", "name": "Square Feet", "type": "number", "options": { "precision": 0 } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoRetail0001",
+        "sourceTableId": "tblDemoStor000001"
+      }
+    }
+  ]
+}

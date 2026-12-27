@@ -1,0 +1,100 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept170100",
+      "name": "Ad Groups",
+      "primaryFieldId": "fldDemoDept170101",
+      "fields": [
+        { "id": "fldDemoDept170101", "name": "Group Name", "type": "singleLineText" },
+        { "id": "fldDemoDept170102", "name": "Platform", "type": "singleLineText" },
+        { "id": "fldDemoDept170103", "name": "Budget", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        {
+          "id": "fldDemoDept170104",
+          "name": "Start Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept170105", "name": "Running", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept170188", "name": "Campaigns from Marketing Calendar", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept179900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept170200",
+      "name": "Creatives",
+      "primaryFieldId": "fldDemoDept170201",
+      "fields": [
+        { "id": "fldDemoDept170201", "name": "Creative Name", "type": "singleLineText" },
+        { "id": "fldDemoDept170202", "name": "Format", "type": "singleLineText" },
+        { "id": "fldDemoDept170203", "name": "Copy", "type": "singleLineText" },
+        { "id": "fldDemoDept170204", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept170288", "name": "Ad Groups", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept170100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept170300",
+      "name": "Performance",
+      "primaryFieldId": "fldDemoDept170301",
+      "fields": [
+        { "id": "fldDemoDept170301", "name": "Reporting Day", "type": "singleLineText" },
+        { "id": "fldDemoDept170302", "name": "Impressions", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept170303", "name": "Clicks", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept170304", "name": "Spend", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept170305", "name": "Orders", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept170388", "name": "Ad Groups", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept170100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept170400",
+      "name": "Audiences",
+      "primaryFieldId": "fldDemoDept170401",
+      "fields": [
+        { "id": "fldDemoDept170401", "name": "Segment", "type": "singleLineText" },
+        { "id": "fldDemoDept170402", "name": "Channel", "type": "singleLineText" },
+        { "id": "fldDemoDept170403", "name": "Reach", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept170404", "name": "Retargeting", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept170488", "name": "Ad Groups", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept170100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept179900",
+      "name": "Campaigns from Marketing Calendar",
+      "primaryFieldId": "fldDemoDept179901",
+      "fields": [
+        { "id": "fldDemoDept179901", "name": "Campaign Name", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept179902",
+          "name": "Start Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        {
+          "id": "fldDemoDept179903",
+          "name": "End Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept179904", "name": "Budget", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept179905", "name": "Goal Revenue", "type": "currency", "options": { "precision": 2, "symbol": "$" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoMarketing1",
+        "sourceTableId": "tblDemoCamp000001"
+      }
+    }
+  ]
+}

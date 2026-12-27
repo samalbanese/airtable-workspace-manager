@@ -11,6 +11,9 @@ import cytoscape from 'cytoscape';
 import coseBilkent from 'cytoscape-cose-bilkent';
 import { useAppContext } from '../context/AppContext';
 import { generateThumbnailDataUrl, getColorForBase } from '../utils/thumbnailGenerator';
+import { MapReadouts } from './MapReadouts';
+import { clusterPositions } from '../utils/clusterLayout';
+import { hubPositions } from '../utils/hubLayout';
 import { fitGraph } from '../utils/graphViewport';
 import { useResizeObserver } from '../hooks/useResizeObserver';
 import { logger } from '../utils/logger';
@@ -24,7 +27,7 @@ if (!cytoscape.prototype._coseBilkentRegistered) {
 // Thumbnail cache — SVG data URLs are deterministic per (baseId, name, size) so only generate once
 const thumbnailCache = new Map();
 function getCachedThumbnail(baseId, baseName, size) {
-  const key = `${baseId}:${size}`;
+  const key = `${baseId}:${baseName}:${size}`;
   let cached = thumbnailCache.get(key);
   if (!cached) {
     cached = generateThumbnailDataUrl(baseId, baseName, size);
@@ -34,48 +37,14 @@ function getCachedThumbnail(baseId, baseName, size) {
 }
 
 const LAYOUT_OPTIONS = [
+  { value: 'cluster', label: 'Clustered' },
+  { value: 'hub', label: 'Hub & spoke' },
   { value: 'cose', label: 'Force Directed' },
   { value: 'cose-bilkent', label: 'Bilkent' },
   { value: 'breadthfirst', label: 'Hierarchical' },
   { value: 'concentric', label: 'Concentric' },
   { value: 'circle', label: 'Circle' },
 ];
-
-const FIT_PADDING = 50;
-const OVERLAY_GAP = 12;
-
-// The legend, layout picker and zoom controls float over the map. Measure them and offer
-// fitGraph two ways to keep nodes and labels out from under them: reserve the side columns the
-// panels sit in, or reserve bands across the top and bottom. fitGraph keeps whichever leaves the
-// graph larger (side columns on a wide map, bands once the detail panel narrows it).
-export function getOverlayFitPaddings(container, panels) {
-  if (!container) return [FIT_PADDING];
-  const bounds = container.getBoundingClientRect();
-  const rects = panels
-    .filter(Boolean)
-    .map((panel) => panel.getBoundingClientRect())
-    .filter((rect) => rect.width > 0 && rect.height > 0);
-  if (rects.length === 0 || bounds.width === 0) return [FIT_PADDING];
-
-  const reserved = { top: 0, right: 0, bottom: 0, left: 0 };
-  for (const rect of rects) {
-    if (rect.left + rect.width / 2 < bounds.left + bounds.width / 2) {
-      reserved.left = Math.max(reserved.left, rect.right - bounds.left);
-    } else {
-      reserved.right = Math.max(reserved.right, bounds.right - rect.left);
-    }
-    if (rect.top + rect.height / 2 < bounds.top + bounds.height / 2) {
-      reserved.top = Math.max(reserved.top, rect.bottom - bounds.top);
-    } else {
-      reserved.bottom = Math.max(reserved.bottom, bounds.bottom - rect.top);
-    }
-  }
-  const clear = (size) => Math.max(FIT_PADDING, size + OVERLAY_GAP);
-  return [
-    { top: FIT_PADDING, bottom: FIT_PADDING, left: clear(reserved.left), right: clear(reserved.right) },
-    { left: FIT_PADDING, right: FIT_PADDING, top: clear(reserved.top), bottom: clear(reserved.bottom) },
-  ];
-}
 
 // Keep in sync with the nodeMatch / nodeOther colors in tailwind.config.js (used by the legend)
 const NODE_MATCH_COLOR = '#6366f1';
@@ -92,7 +61,7 @@ export const TRACE_COLORS = {
 };
 
 // Node labels wrap onto a second line instead of running into neighboring labels
-const LABEL_MAX_WIDTH = 110;
+const LABEL_MAX_WIDTH = 126;
 // Cytoscape rejects single-quoted family names and silently falls back to its default font.
 const LABEL_FONT_FAMILY =
   '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif';
@@ -164,17 +133,17 @@ export function getMapStylesheet(isLargeGraph) {
         'background-fit': 'cover',
         'background-clip': 'node',
         label: 'data(label)',
-        color: '#e2e8f0',
+        color: '#f0f5fc',
         'font-family': LABEL_FONT_FAMILY,
-        'font-size': 12,
-        'font-weight': 500,
+        'font-size': 13,
+        'font-weight': 600,
         'text-valign': 'bottom',
         'text-halign': 'center',
         'text-margin-y': 6,
         'text-wrap': 'wrap',
         'text-max-width': LABEL_MAX_WIDTH,
         'line-height': 1.25,
-        'text-background-color': '#0f0f1a',
+        'text-background-color': '#090e15',
         'text-background-opacity': 0.85,
         'text-background-padding': 2,
         'text-background-shape': 'roundrectangle',
@@ -182,12 +151,47 @@ export function getMapStylesheet(isLargeGraph) {
         width: 'data(size)',
         height: 'data(size)',
         'border-width': 2,
-        'border-color': '#2d2d4a',
-        'border-opacity': 0.5,
+        'border-color': 'data(color)',
+        'border-opacity': 0.95,
         shape: 'roundrectangle',
-        'corner-radius': 8,
+        'corner-radius': 12,
       },
     },
+    { selector: 'node.north', style: { 'text-valign': 'top', 'text-margin-y': -7 } },
+    {
+      selector: 'node.east',
+      style: {
+        'text-valign': 'center',
+        'text-halign': 'right',
+        'text-margin-x': 8,
+        'text-margin-y': 0,
+        'text-max-width': 88,
+      },
+    },
+    {
+      selector: 'node.west',
+      style: {
+        'text-valign': 'center',
+        'text-halign': 'left',
+        'text-margin-x': -8,
+        'text-margin-y': 0,
+        'text-max-width': 88,
+      },
+    },
+    {
+      selector: 'node.hub',
+      style: { 'underlay-color': 'data(color)', 'underlay-opacity': 0.14, 'underlay-padding': 9 },
+    },
+    {
+      selector: 'node.hovered',
+      style: { 'underlay-color': 'data(color)', 'underlay-opacity': 0.22, 'underlay-padding': 7 },
+    },
+    { selector: 'edge.hovered', style: { width: 3.5, opacity: 1, 'z-index': 2 } },
+    {
+      selector: 'node.cluster',
+      style: { 'font-size': 13, 'text-max-width': 116, 'text-margin-y': 4, 'corner-radius': 8 },
+    },
+    { selector: 'node.cluster.north', style: { 'text-margin-y': -5 } },
     // Naming convention outline (only set while a convention is enabled in Settings)
     {
       selector: 'node[convention = "match"]',
@@ -209,7 +213,10 @@ export function getMapStylesheet(isLargeGraph) {
       selector: 'node:selected',
       style: {
         'border-width': 3,
-        'border-color': '#6366f1',
+        'border-color': '#c3f65a',
+        'underlay-color': '#c3f65a',
+        'underlay-opacity': 0.19,
+        'underlay-padding': 9,
         'border-opacity': 1,
       },
     },
@@ -218,7 +225,7 @@ export function getMapStylesheet(isLargeGraph) {
       selector: 'node.spotlight',
       style: {
         'border-width': 4,
-        'border-color': '#818cf8',
+        'border-color': '#f4ffc9',
         'border-opacity': 1,
         'z-index': 20,
       },
@@ -231,9 +238,13 @@ export function getMapStylesheet(isLargeGraph) {
         'target-arrow-color': 'data(color)',
         'target-arrow-shape': 'triangle',
         'curve-style': isLargeGraph ? 'straight' : 'bezier', // Straight is much cheaper to render than bezier
-        opacity: 0.7,
+        opacity: 0.9,
+        'arrow-scale': 1.15,
       },
     },
+    { selector: 'node.outside-focus', style: { opacity: 0.28 } },
+    { selector: 'edge.outside-focus', style: { opacity: 0.12 } },
+    { selector: 'edge.suspected', style: { 'line-style': 'dashed', 'line-dash-pattern': [7, 5] } },
     // Trace mode: role-based styles
     {
       selector: 'node.trace-source',
@@ -312,13 +323,24 @@ export function getMapStylesheet(isLargeGraph) {
   ];
 }
 
+function nodeClass(position, clustered) {
+  if (clustered) return position.y < 0 ? 'cluster north' : 'cluster';
+  if (!position) return '';
+  if (position.x === 0 && position.y === 0) return 'hub';
+  if (position.y < -30) return 'north';
+  if (Math.abs(position.y) < 1) return position.x > 0 ? 'east' : 'west';
+  return '';
+}
+
+function zoomAroundCenter(cy, factor) {
+  cy.zoom({ level: cy.zoom() * factor, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
+}
+
 export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, ref) {
   const containerRef = useRef(null);
   const cyRef = useRef(null);
-  const legendRef = useRef(null);
-  const layoutPanelRef = useRef(null);
-  const zoomControlsRef = useRef(null);
-  const [selectedLayout, setSelectedLayout] = useState('cose');
+  const [layoutChoice, setLayoutChoice] = useState(null);
+  const [zoom, setZoom] = useState(100);
   const [traceMode, setTraceMode] = useState(false);
   const [graphVersion, setGraphVersion] = useState(0);
   const traceModeRef = useRef(false);
@@ -333,14 +355,8 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
     latestRef.current = { bases, selectBase, onViewSchema };
   }, [bases, selectBase, onViewSchema]);
 
-  // Fit the whole graph into the part of the map not covered by the floating panels
   const fitToView = useCallback((options = {}) => {
-    const paddingOptions = getOverlayFitPaddings(containerRef.current, [
-      legendRef.current,
-      layoutPanelRef.current,
-      zoomControlsRef.current,
-    ]);
-    fitGraph(cyRef.current, { ...options, paddingOptions });
+    fitGraph(cyRef.current, { padding: 18, ...options });
   }, []);
 
   // Filter out archived bases unless showArchived is true
@@ -357,6 +373,10 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
     const visibleIds = new Set(visibleBases.map((b) => b.id));
     return relationships.filter((r) => visibleIds.has(r.sourceBaseId) && visibleIds.has(r.targetBaseId));
   }, [relationships, visibleBases]);
+
+  const useHub = visibleBases.length >= 4 && visibleBases.length <= 24 && visibleRelationships.length > 0;
+  const useCluster = visibleBases.length > 24 && visibleBases.length <= 80;
+  const selectedLayout = layoutChoice ?? (useCluster ? 'cluster' : useHub ? 'hub' : 'cose');
 
   // Load base classifications and circular deps when trace mode is toggled on
   useEffect(() => {
@@ -430,6 +450,18 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
       minZoom: 0.1,
       maxZoom: 2.5,
       wheelSensitivity: 0.5,
+    });
+
+    const graph = cyRef.current;
+    graph.on('zoom', () => setZoom(Math.round(graph.zoom() * 100)));
+    graph.on('mouseover mouseout', 'node', ({ target, type }) => {
+      const hovering = type === 'mouseover';
+      containerRef.current.style.cursor = hovering ? 'pointer' : '';
+      if (!isLargeGraph)
+        graph.batch(() => {
+          target.toggleClass('hovered', hovering);
+          target.connectedEdges().toggleClass('hovered', hovering);
+        });
     });
 
     // Node click handler (trace-aware)
@@ -544,18 +576,31 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
     // Defer heavy work to let the browser paint first
     const rafId = requestAnimationFrame(() => {
       try {
+        const clustered = selectedLayout === 'cluster';
+        const positions = clustered
+          ? clusterPositions(visibleBases, visibleRelationships)
+          : selectedLayout === 'hub'
+            ? hubPositions(visibleBases, visibleRelationships)
+            : null;
         // Add nodes
         const nodes = visibleBases.map((base) => {
           const tableCount = base.tableCount || 0;
-          const size = Math.max(36, Math.min(64, 36 + tableCount * 2));
+          const position = positions?.[base.id];
+          const classes = nodeClass(position, clustered);
+          const size = clustered
+            ? Math.min(46, 30 + tableCount * 2)
+            : classes === 'hub'
+              ? 68
+              : Math.min(60, 39 + tableCount * 2);
           const colors = getColorForBase(base.id);
           const thumbnail = getCachedThumbnail(base.id, base.name, size);
 
           return {
+            classes,
             data: {
               id: base.id,
               label: base.name,
-              color: colors.primary,
+              color: colors.secondary,
               bgImage: thumbnail,
               size,
               tableCount,
@@ -567,11 +612,12 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
 
         // Add edges
         const edges = visibleRelationships.map((rel, index) => ({
+          classes: rel.confidence === 'confirmed' ? '' : 'suspected',
           data: {
             id: `edge-${index}`,
             source: rel.sourceBaseId,
             target: rel.targetBaseId,
-            color: rel.confidence === 'confirmed' ? '#10b981' : '#f59e0b',
+            color: rel.confidence === 'confirmed' ? '#39dfc1' : '#ffb656',
             label: `${rel.sourceTableName || ''} → ${rel.targetTableName || ''}`,
           },
         }));
@@ -580,7 +626,9 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
 
         // Run layout using selected layout config
         const nodeCount = visibleBases.length;
-        const layoutConfig = getLayoutConfig(selectedLayout, nodeCount);
+        const layoutConfig = positions
+          ? { name: 'preset', fit: false, positions }
+          : getLayoutConfig(selectedLayout, nodeCount);
         // For initial data load, don't animate: jump straight to final positions
         logger.debug('WorkspaceMap', `Running ${selectedLayout} layout: ${nodeCount} nodes`);
         cy.layout({ ...layoutConfig, animate: false }).run();
@@ -595,6 +643,19 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
 
     return () => cancelAnimationFrame(rafId);
   }, [visibleBases, visibleRelationships, selectedLayout, conventionEnabled, fitToView]);
+
+  // Leave the surrounding workspace visible as context while inspecting a base.
+  useEffect(() => {
+    const cy = cyRef.current;
+    if (!cy || isLargeGraph) return;
+    cy.batch(() => {
+      cy.nodes().removeClass('outside-focus');
+      cy.edges().removeClass('outside-focus');
+      if (!selectedBase || traceMode) return;
+      const node = cy.getElementById(selectedBase.id);
+      if (node?.length) cy.elements().difference(node.closedNeighborhood()).addClass('outside-focus');
+    });
+  }, [selectedBase, traceMode, graphVersion, isLargeGraph]);
 
   // Update selection: frame the selected base with its connections, then pulse it
   const spotlightTimerRef = useRef(null);
@@ -617,10 +678,10 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
         // Selecting a base usually opens the detail panel; measure the map's current size first
         cy.resize();
 
-        // Frame the base with its directly connected bases, clear of the floating panels.
+        // A trace can extend past the immediate neighbors. Keep the full map in frame in that mode.
         // An unconnected base is centered at the fit zoom cap instead of blown up.
         fitToView({
-          eles: node.closedNeighborhood(),
+          eles: traceMode ? undefined : node.closedNeighborhood(),
           animate: true,
           duration: 400,
           complete: () => {
@@ -642,37 +703,23 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
         spotlightTimerRef.current = null;
       }
     };
-  }, [selectedBase, fitToView]);
+  }, [selectedBase, fitToView, graphVersion, traceMode]);
 
   const handleZoomIn = useCallback(() => {
     if (cyRef.current) {
-      cyRef.current.zoom(cyRef.current.zoom() * 1.2);
+      zoomAroundCenter(cyRef.current, 1.2);
     }
   }, []);
 
   const handleZoomOut = useCallback(() => {
     if (cyRef.current) {
-      cyRef.current.zoom(cyRef.current.zoom() * 0.8);
+      zoomAroundCenter(cyRef.current, 1 / 1.2);
     }
   }, []);
 
   const handleFit = useCallback(() => {
     fitToView({ animate: true });
   }, [fitToView]);
-
-  const handleLayoutChange = useCallback(
-    (layoutName) => {
-      setSelectedLayout(layoutName);
-      const cy = cyRef.current;
-      if (cy && cy.nodes().length > 0) {
-        const layout = cy.layout(getLayoutConfig(layoutName, cy.nodes().length));
-        // Fit once the layout (and its animation) has finished
-        layout.one('layoutstop', () => fitToView({ animate: true }));
-        layout.run();
-      }
-    },
-    [fitToView],
-  );
 
   // The detail panel opening or closing resizes the map. Cytoscape does not notice container
   // resizes on its own, so re-measure and bring the graph (or the selected base and its
@@ -684,7 +731,7 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
     if (cy.nodes().length === 0) return;
 
     const selected = cy.nodes(':selected');
-    if (selected.length > 0) {
+    if (selected.length > 0 && !traceModeRef.current) {
       // Queued so an in-flight selection animation (and its spotlight pulse) still finishes
       fitToView({ eles: selected.closedNeighborhood(), animate: true, queue: true });
     } else {
@@ -698,7 +745,7 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
     if (cyRef.current) {
       return cyRef.current.png({
         output: 'base64',
-        bg: '#0f0f1a',
+        bg: '#090e15',
         full: true,
         scale: 2,
       });
@@ -716,80 +763,51 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
   );
 
   return (
-    <div className="relative w-full h-full bg-background">
-      <div ref={containerRef} className="absolute inset-0" />
-
-      {/* Zoom controls */}
-      <div ref={zoomControlsRef} className="absolute bottom-4 right-4 flex flex-col gap-2">
-        <button
-          onClick={handleZoomIn}
-          className="w-8 h-8 bg-surface border border-border rounded-lg flex items-center justify-center text-textSecondary hover:bg-surfaceLight transition-colors"
-          title="Zoom in"
-          aria-label="Zoom in"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+    <div className="map-panel bg-background">
+      <MapReadouts bases={visibleBases} relationships={visibleRelationships} />
+      <div className="map-toolbar">
+        <h2>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="5" cy="16" r="3" />
+            <circle cx="12" cy="5" r="3" />
+            <circle cx="19" cy="16" r="3" />
+            <path d="m7 14 4-6m2 0 4 6M8 16h8" />
           </svg>
-        </button>
-        <button
-          onClick={handleZoomOut}
-          className="w-8 h-8 bg-surface border border-border rounded-lg flex items-center justify-center text-textSecondary hover:bg-surfaceLight transition-colors"
-          title="Zoom out"
-          aria-label="Zoom out"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
-          </svg>
-        </button>
-        <button
-          onClick={handleFit}
-          className="w-8 h-8 bg-surface border border-border rounded-lg flex items-center justify-center text-textSecondary hover:bg-surfaceLight transition-colors"
-          title="Fit to view"
-          aria-label="Fit to view"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
-            />
-          </svg>
-        </button>
-      </div>
-
-      {/* Layout selector + Trace Mode toggle */}
-      <div
-        ref={layoutPanelRef}
-        className="absolute top-4 right-4 bg-surface border border-border rounded-lg p-3"
-      >
-        <div className="text-xs font-medium text-textPrimary mb-2">Layout</div>
-        <div className="flex flex-col gap-1">
-          {LAYOUT_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              onClick={() => handleLayoutChange(opt.value)}
-              className={`text-xs px-2 py-1.5 rounded text-left transition-colors ${
-                selectedLayout === opt.value
-                  ? 'bg-accent text-white'
-                  : 'text-textSecondary hover:bg-surfaceLight hover:text-textPrimary'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-        <div className="mt-3 pt-3 border-t border-border">
+          Workspace map
+        </h2>
+        <div className="map-tools">
+          <select
+            aria-label="Layout"
+            value={selectedLayout}
+            onChange={(e) => setLayoutChoice(e.target.value)}
+          >
+            {LAYOUT_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
           <button
+            aria-pressed={traceMode}
             onClick={() => setTraceMode((prev) => !prev)}
-            className={`w-full text-xs px-2 py-1.5 rounded flex items-center gap-2 transition-colors ${
-              traceMode
-                ? 'bg-purple-600 text-white'
-                : 'text-textSecondary hover:bg-surfaceLight hover:text-textPrimary'
-            }`}
             title="Toggle Trace Mode: click a node to highlight all data flow paths"
           >
-            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -801,91 +819,129 @@ export const WorkspaceMap = forwardRef(function WorkspaceMap({ onViewSchema }, r
           </button>
         </div>
       </div>
-
-      {/* Legend */}
-      <div ref={legendRef} className="absolute top-4 left-4 bg-surface border border-border rounded-lg p-3">
-        <div className="text-xs font-medium text-textPrimary mb-2">Legend</div>
-        <div className="space-y-1.5">
-          {traceMode ? (
-            <>
-              <div className="flex items-center gap-2">
-                <div
-                  data-testid="legend-swatch-source"
-                  className="w-3 h-3 rounded border-2"
-                  style={{ borderColor: TRACE_COLORS.source }}
-                />
-                <span className="text-xs text-textSecondary">Source (origin)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div
-                  data-testid="legend-swatch-leaf"
-                  className="w-3 h-3 rounded border-2"
-                  style={{ borderColor: TRACE_COLORS.leaf }}
-                />
-                <span className="text-xs text-textSecondary">Leaf (endpoint)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div
-                  data-testid="legend-swatch-relay"
-                  className="w-3 h-3 rounded border-2"
-                  style={{ borderColor: TRACE_COLORS.relay }}
-                />
-                <span className="text-xs text-textSecondary">Relay (pass-through)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div
-                  data-testid="legend-swatch-isolated"
-                  className="w-3 h-3 rounded border-2 opacity-50"
-                  style={{ borderColor: TRACE_COLORS.isolated }}
-                />
-                <span className="text-xs text-textSecondary">Isolated (no links)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div
-                  data-testid="legend-swatch-path"
-                  className="w-4 h-0.5"
-                  style={{ backgroundColor: TRACE_COLORS.path }}
-                />
-                <span className="text-xs text-textSecondary">Traced path</span>
-              </div>
-              {circularNodes.size > 0 && (
-                <div className="flex items-center gap-2 mt-2 pt-2 border-t border-border">
+      <div ref={containerRef} className="map-canvas flex-1 min-h-0 relative" />
+      <div className="map-footer">
+        <div className="map-legend">
+          <div className="sr-only">Legend</div>
+          <div className="flex items-center flex-wrap gap-x-5 gap-y-2">
+            {traceMode ? (
+              <>
+                <span className="text-xs text-purple-300">Click a base to trace its connections</span>
+                <div className="flex items-center gap-2">
                   <div
-                    data-testid="legend-swatch-circular"
+                    data-testid="legend-swatch-source"
                     className="w-3 h-3 rounded border-2"
-                    style={{ borderColor: TRACE_COLORS.circular }}
+                    style={{ borderColor: TRACE_COLORS.source }}
                   />
-                  <span className="text-xs text-textSecondary">Circular dependency</span>
+                  <span className="text-xs text-textSecondary">Source (origin)</span>
                 </div>
-              )}
-              <div className="mt-2 pt-2 border-t border-border">
-                <p className="text-[10px] text-textMuted">Click a node to trace its data flow paths</p>
-              </div>
-            </>
-          ) : (
-            <>
-              {conventionEnabled && (
-                <>
+                <div className="flex items-center gap-2">
+                  <div
+                    data-testid="legend-swatch-leaf"
+                    className="w-3 h-3 rounded border-2"
+                    style={{ borderColor: TRACE_COLORS.leaf }}
+                  />
+                  <span className="text-xs text-textSecondary">Leaf (endpoint)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div
+                    data-testid="legend-swatch-relay"
+                    className="w-3 h-3 rounded border-2"
+                    style={{ borderColor: TRACE_COLORS.relay }}
+                  />
+                  <span className="text-xs text-textSecondary">Relay (pass-through)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div
+                    data-testid="legend-swatch-isolated"
+                    className="w-3 h-3 rounded border-2 opacity-50"
+                    style={{ borderColor: TRACE_COLORS.isolated }}
+                  />
+                  <span className="text-xs text-textSecondary">Isolated (no links)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div
+                    data-testid="legend-swatch-path"
+                    className="w-4 h-0.5"
+                    style={{ backgroundColor: TRACE_COLORS.path }}
+                  />
+                  <span className="text-xs text-textSecondary">Traced path</span>
+                </div>
+                {circularNodes.size > 0 && (
                   <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded border-2 border-nodeMatch" />
-                    <span className="text-xs text-textSecondary">{namingConvention.label}</span>
+                    <div
+                      data-testid="legend-swatch-circular"
+                      className="w-3 h-3 rounded border-2"
+                      style={{ borderColor: TRACE_COLORS.circular }}
+                    />
+                    <span className="text-xs text-textSecondary">Circular dependency</span>
                   </div>
-                  <div className="flex items-center gap-2 mb-2 pb-2 border-b border-border">
-                    <div className="w-3 h-3 rounded border-2 border-nodeOther" />
-                    <span className="text-xs text-textSecondary">Other</span>
-                  </div>
-                </>
-              )}
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-0.5 bg-edgeConfirmed" />
-                <span className="text-xs text-textSecondary">Confirmed sync</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-0.5 bg-edgeSuspected" />
-                <span className="text-xs text-textSecondary">Suspected sync</span>
-              </div>
-            </>
-          )}
+                )}
+              </>
+            ) : (
+              <>
+                {conventionEnabled && (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded border-2 border-nodeMatch" />
+                      <span className="text-xs text-textSecondary">{namingConvention.label}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded border-2 border-nodeOther" />
+                      <span className="text-xs text-textSecondary">Other</span>
+                    </div>
+                  </>
+                )}
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-0.5 bg-edgeConfirmed" />
+                  <span className="text-xs text-textSecondary">Confirmed sync</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-0.5 bg-edgeSuspected" />
+                  <span className="text-xs text-textSecondary">Suspected sync</span>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+        {/* Zoom controls */}
+        <div className="zoom-controls">
+          <output aria-label="Map zoom">{zoom}%</output>
+          <button
+            onClick={handleZoomIn}
+            className="w-8 h-8 bg-surface border border-border rounded-lg flex items-center justify-center text-textSecondary hover:bg-surfaceLight transition-colors"
+            title="Zoom in"
+            aria-label="Zoom in"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <button
+            onClick={handleZoomOut}
+            className="w-8 h-8 bg-surface border border-border rounded-lg flex items-center justify-center text-textSecondary hover:bg-surfaceLight transition-colors"
+            title="Zoom out"
+            aria-label="Zoom out"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+            </svg>
+          </button>
+          <button
+            onClick={handleFit}
+            className="w-8 h-8 bg-surface border border-border rounded-lg flex items-center justify-center text-textSecondary hover:bg-surfaceLight transition-colors"
+            title="Fit to view"
+            aria-label="Fit to view"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+              />
+            </svg>
+          </button>
         </div>
       </div>
     </div>

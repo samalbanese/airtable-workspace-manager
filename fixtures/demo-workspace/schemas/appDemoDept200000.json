@@ -1,0 +1,77 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept200100",
+      "name": "Posts",
+      "primaryFieldId": "fldDemoDept200101",
+      "fields": [
+        { "id": "fldDemoDept200101", "name": "Post Title", "type": "singleLineText" },
+        { "id": "fldDemoDept200102", "name": "Channel", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept200103",
+          "name": "Publish Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept200104", "name": "Scheduled", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept200105", "name": "Caption", "type": "singleLineText" },
+        { "id": "fldDemoDept200188", "name": "Shoots from Content Studio", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept209900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept200200",
+      "name": "Channels",
+      "primaryFieldId": "fldDemoDept200201",
+      "fields": [
+        { "id": "fldDemoDept200201", "name": "Handle", "type": "singleLineText" },
+        { "id": "fldDemoDept200202", "name": "Network", "type": "singleLineText" },
+        { "id": "fldDemoDept200203", "name": "Owner", "type": "singleLineText" },
+        { "id": "fldDemoDept200204", "name": "Followers", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept200288", "name": "Posts", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept200100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept200300",
+      "name": "Reactions",
+      "primaryFieldId": "fldDemoDept200301",
+      "fields": [
+        { "id": "fldDemoDept200301", "name": "Report Name", "type": "singleLineText" },
+        { "id": "fldDemoDept200302", "name": "Likes", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept200303", "name": "Shares", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept200304", "name": "Comments", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept200388", "name": "Channels", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept200200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept209900",
+      "name": "Shoots from Content Studio",
+      "primaryFieldId": "fldDemoDept209901",
+      "fields": [
+        { "id": "fldDemoDept209901", "name": "Shoot Name", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept209902",
+          "name": "Shoot Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept209903", "name": "Location", "type": "singleLineText" },
+        { "id": "fldDemoDept209904", "name": "photographer_name", "type": "singleLineText" },
+        { "id": "fldDemoDept209905", "name": "Budget", "type": "currency", "options": { "precision": 2, "symbol": "$" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoContent001",
+        "sourceTableId": "tblDemoShot000001"
+      }
+    }
+  ]
+}

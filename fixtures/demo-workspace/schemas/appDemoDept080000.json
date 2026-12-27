@@ -1,0 +1,108 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept080100",
+      "name": "Containers",
+      "primaryFieldId": "fldDemoDept080101",
+      "fields": [
+        { "id": "fldDemoDept080101", "name": "Container ID", "type": "singleLineText" },
+        { "id": "fldDemoDept080102", "name": "Port", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept080103",
+          "name": "Arrival",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept080104", "name": "Cartons", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept080105", "name": "Ocean Rate", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept080188", "name": "Inbound Shipments from Inventory & Warehouse", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept089900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept080200",
+      "name": "Forwarders",
+      "primaryFieldId": "fldDemoDept080201",
+      "fields": [
+        { "id": "fldDemoDept080201", "name": "Company", "type": "singleLineText" },
+        { "id": "fldDemoDept080202", "name": "Route", "type": "singleLineText" },
+        { "id": "fldDemoDept080203", "name": "Lead Days", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept080204", "name": "Active", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept080288", "name": "Containers", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept080100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept080300",
+      "name": "Customs Entries",
+      "primaryFieldId": "fldDemoDept080301",
+      "fields": [
+        { "id": "fldDemoDept080301", "name": "Entry Number", "type": "singleLineText" },
+        { "id": "fldDemoDept080302", "name": "Country", "type": "singleLineText" },
+        { "id": "fldDemoDept080303", "name": "Duty", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept080304", "name": "Released", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept080388", "name": "Forwarders", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept080200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept080400",
+      "name": "Port Fees",
+      "primaryFieldId": "fldDemoDept080401",
+      "fields": [
+        { "id": "fldDemoDept080401", "name": "Fee Code", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept080402",
+          "name": "Billed",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept080403", "name": "Paid", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept080488", "name": "Customs Entries", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept080300", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept089900",
+      "name": "Inbound Shipments from Inventory & Warehouse",
+      "primaryFieldId": "fldDemoDept089901",
+      "fields": [
+        { "id": "fldDemoDept089901", "name": "Shipment Ref", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept089902",
+          "name": "Expected Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        {
+          "id": "fldDemoDept089903",
+          "name": "Received Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept089904", "name": "Carrier", "type": "singleLineText" },
+        { "id": "fldDemoDept089905", "name": "Pallets", "type": "number", "options": { "precision": 0 } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoInventory1",
+        "sourceTableId": "tblDemoInbd000001"
+      }
+    }
+  ]
+}

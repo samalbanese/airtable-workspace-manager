@@ -1,0 +1,86 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept090100",
+      "name": "Forecasts",
+      "primaryFieldId": "fldDemoDept090101",
+      "fields": [
+        { "id": "fldDemoDept090101", "name": "Forecast Name", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept090102",
+          "name": "Week Of",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept090103", "name": "Expected Units", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept090104", "name": "Safety Stock", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept090105", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept090188", "name": "Stock Levels from Inventory & Warehouse", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept099900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept090200",
+      "name": "Scenarios",
+      "primaryFieldId": "fldDemoDept090201",
+      "fields": [
+        { "id": "fldDemoDept090201", "name": "Scenario", "type": "singleLineText" },
+        { "id": "fldDemoDept090202", "name": "Growth Rate", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept090203", "name": "Assumptions", "type": "singleLineText" },
+        { "id": "fldDemoDept090204", "name": "Baseline", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept090288", "name": "Forecasts", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept090100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept090300",
+      "name": "Reorder Points",
+      "primaryFieldId": "fldDemoDept090301",
+      "fields": [
+        { "id": "fldDemoDept090301", "name": "Item", "type": "singleLineText" },
+        { "id": "fldDemoDept090302", "name": "Minimum Units", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept090303", "name": "Target Units", "type": "number", "options": { "precision": 0 } },
+        {
+          "id": "fldDemoDept090304",
+          "name": "Review",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept090388", "name": "Forecasts", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept090100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept099900",
+      "name": "Stock Levels from Inventory & Warehouse",
+      "primaryFieldId": "fldDemoDept099901",
+      "fields": [
+        { "id": "fldDemoDept099901", "name": "Stock ID", "type": "singleLineText" },
+        { "id": "fldDemoDept099902", "name": "Qty On Hand", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept099903", "name": "Qty Reserved", "type": "number", "options": { "precision": 0 } },
+        {
+          "id": "fldDemoDept099904",
+          "name": "Last Counted",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoInventory1",
+        "sourceTableId": "tblDemoStck000001"
+      }
+    }
+  ]
+}

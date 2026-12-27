@@ -1,0 +1,96 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept150100",
+      "name": "Cash Flows",
+      "primaryFieldId": "fldDemoDept150101",
+      "fields": [
+        { "id": "fldDemoDept150101", "name": "Month", "type": "singleLineText" },
+        { "id": "fldDemoDept150102", "name": "Expected", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept150103", "name": "Actual", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept150104", "name": "Locked", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept150188", "name": "Invoices from Finance & Invoicing", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept159900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept150200",
+      "name": "Bank Accounts",
+      "primaryFieldId": "fldDemoDept150201",
+      "fields": [
+        { "id": "fldDemoDept150201", "name": "Account Label", "type": "singleLineText" },
+        { "id": "fldDemoDept150202", "name": "Currency", "type": "singleLineText" },
+        { "id": "fldDemoDept150203", "name": "Balance", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        {
+          "id": "fldDemoDept150204",
+          "name": "Updated",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept150288", "name": "Cash Flows", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept150100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept150300",
+      "name": "Payment Runs",
+      "primaryFieldId": "fldDemoDept150301",
+      "fields": [
+        { "id": "fldDemoDept150301", "name": "Run Name", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept150302",
+          "name": "Pay Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept150303", "name": "Total", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept150304", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept150388", "name": "Cash Flows", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept150100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept159900",
+      "name": "Invoices from Finance & Invoicing",
+      "primaryFieldId": "fldDemoDept159901",
+      "fields": [
+        { "id": "fldDemoDept159901", "name": "Invoice Number", "type": "singleLineText" },
+        { "id": "fldDemoDept159902", "name": "Bill To", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept159903",
+          "name": "Invoice Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        {
+          "id": "fldDemoDept159904",
+          "name": "Due Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept159905", "name": "Amount", "type": "currency", "options": { "precision": 2, "symbol": "$" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoFinance001",
+        "sourceTableId": "tblDemoInvc000001"
+      }
+    }
+  ]
+}

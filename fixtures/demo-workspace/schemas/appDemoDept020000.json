@@ -1,0 +1,99 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept020100",
+      "name": "Routes",
+      "primaryFieldId": "fldDemoDept020101",
+      "fields": [
+        { "id": "fldDemoDept020101", "name": "Route Code", "type": "singleLineText" },
+        { "id": "fldDemoDept020102", "name": "Depot", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept020103",
+          "name": "Service Day",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept020104", "name": "Mileage", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept020105", "name": "Driver", "type": "singleLineText" },
+        { "id": "fldDemoDept020188", "name": "Parcels from Parcel Tracking", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept029900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept020200",
+      "name": "Stops",
+      "primaryFieldId": "fldDemoDept020201",
+      "fields": [
+        { "id": "fldDemoDept020201", "name": "Stop Name", "type": "singleLineText" },
+        { "id": "fldDemoDept020202", "name": "Sequence", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept020203", "name": "Distance", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept020204", "name": "Complete", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept020288", "name": "Routes", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept020100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept020300",
+      "name": "Vehicles",
+      "primaryFieldId": "fldDemoDept020301",
+      "fields": [
+        { "id": "fldDemoDept020301", "name": "Fleet ID", "type": "singleLineText" },
+        { "id": "fldDemoDept020302", "name": "License Plate", "type": "singleLineText" },
+        { "id": "fldDemoDept020303", "name": "Load Limit", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept020304", "name": "Available", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept020388", "name": "Stops", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept020200", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept020400",
+      "name": "Driver Logs",
+      "primaryFieldId": "fldDemoDept020401",
+      "fields": [
+        { "id": "fldDemoDept020401", "name": "Shift ID", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept020402",
+          "name": "Route Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept020403", "name": "Hours", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept020404", "name": "Notes", "type": "singleLineText" },
+        { "id": "fldDemoDept020488", "name": "Vehicles", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept020300", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept029900",
+      "name": "Parcels from Parcel Tracking",
+      "primaryFieldId": "fldDemoDept029901",
+      "fields": [
+        { "id": "fldDemoDept029901", "name": "Tracking Code", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept029902",
+          "name": "Ship Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept029903", "name": "Weight", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept029904", "name": "Postage", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept029905", "name": "Delivered", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoDept010000",
+        "sourceTableId": "tblDemoDept010100"
+      }
+    }
+  ]
+}

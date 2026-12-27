@@ -1,0 +1,87 @@
+{
+  "tables": [
+    {
+      "id": "tblDemoDept050100",
+      "name": "Repairs",
+      "primaryFieldId": "fldDemoDept050101",
+      "fields": [
+        { "id": "fldDemoDept050101", "name": "Job Number", "type": "singleLineText" },
+        { "id": "fldDemoDept050102", "name": "Technician", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept050103",
+          "name": "Received",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept050104", "name": "Estimated Cost", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept050105", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } },
+        { "id": "fldDemoDept050188", "name": "Warranty Claims from Returns & Warranty", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept059900", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept050200",
+      "name": "Spare Parts",
+      "primaryFieldId": "fldDemoDept050201",
+      "fields": [
+        { "id": "fldDemoDept050201", "name": "Part Name", "type": "singleLineText" },
+        { "id": "fldDemoDept050202", "name": "Bin", "type": "singleLineText" },
+        { "id": "fldDemoDept050203", "name": "Stock", "type": "number", "options": { "precision": 0 } },
+        { "id": "fldDemoDept050204", "name": "Price", "type": "currency", "options": { "precision": 2, "symbol": "$" } },
+        { "id": "fldDemoDept050288", "name": "Repairs", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept050100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept050300",
+      "name": "Work Logs",
+      "primaryFieldId": "fldDemoDept050301",
+      "fields": [
+        { "id": "fldDemoDept050301", "name": "Task", "type": "singleLineText" },
+        { "id": "fldDemoDept050302", "name": "Minutes", "type": "number", "options": { "precision": 0 } },
+        {
+          "id": "fldDemoDept050303",
+          "name": "Completed",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept050304", "name": "Result", "type": "singleLineText" },
+        { "id": "fldDemoDept050388", "name": "Repairs", "type": "multipleRecordLinks", "options": { "linkedTableId": "tblDemoDept050100", "isReversed": false, "prefersSingleRecordLink": false } }
+      ]
+    },
+    {
+      "id": "tblDemoDept059900",
+      "name": "Warranty Claims from Returns & Warranty",
+      "primaryFieldId": "fldDemoDept059901",
+      "fields": [
+        { "id": "fldDemoDept059901", "name": "Claim", "type": "singleLineText" },
+        { "id": "fldDemoDept059902", "name": "Product Name", "type": "singleLineText" },
+        {
+          "id": "fldDemoDept059903",
+          "name": "Purchase Date",
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "us",
+              "format": "M/D/YYYY"
+            }
+          }
+        },
+        { "id": "fldDemoDept059904", "name": "Issue", "type": "multilineText" },
+        { "id": "fldDemoDept059905", "name": "Approved", "type": "checkbox", "options": { "icon": "check", "color": "greenBright" } }
+      ],
+      "syncSource": {
+        "sourceApplicationId": "appDemoReturns001",
+        "sourceTableId": "tblDemoWrty000001"
+      }
+    }
+  ]
+}
